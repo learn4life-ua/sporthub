@@ -168,6 +168,8 @@ content:
                   values:
                     - value: game
                       label: Ігрові види
+                    - value: intellectual
+                      label: Інтелектуальні види
                     - value: individual
                       label: Індивідуальні
                     - value: strength

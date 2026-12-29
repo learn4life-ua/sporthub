@@ -3,6 +3,10 @@ let dailyChallenges, sportsSections;
 function initHome(challenges, sections) {
   dailyChallenges = challenges.challenges;
   sportsSections = sections.sections;
+  const categories = new Set(sportsSections.map(section => section.category));
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.hidden = btn.dataset.filter !== 'all' && !categories.has(btn.dataset.filter);
+  });
   document.getElementById('challenge-title').textContent = dailyChallenges[0].title;
   document.getElementById('challenge-desc').textContent = dailyChallenges[0].desc;
   renderSections();

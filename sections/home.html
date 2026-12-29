@@ -62,10 +62,10 @@
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
       <div>
         <h2 class="font-heading text-2xl sm:text-3xl font-black text-sportDark">
-          Спортивні секції коледжу
+          Спортивні секції та гуртки коледжу
         </h2>
         <p class="text-slate-600 text-sm sm:text-base mt-1">
-          Обери напрям до душі та натисни на картку, щоб переглянути розклад і рекомендації.
+          Обери напрям до душі та відкрий картку, щоб переглянути розклад і рекомендації.
         </p>
       </div>
 
@@ -76,6 +76,9 @@
         <button type="button" data-filter="game" onclick="filterSections('game')" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-white text-sportDark border border-slate-200 hover:border-sportOrange transition-all">
           Ігрові види
         </button>
+        <button type="button" data-filter="intellectual" onclick="filterSections('intellectual')" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-white text-sportDark border border-slate-200 hover:border-sportOrange transition-all">
+          Інтелектуальні види
+        </button>
         <button type="button" data-filter="individual" onclick="filterSections('individual')" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-white text-sportDark border border-slate-200 hover:border-sportOrange transition-all">
           Індивідуальні
         </button>
@@ -85,8 +88,11 @@
       </div>
     </div>
 
-    <div id="sections-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-
-    </div>
+    <div id="sections-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    <p class="text-slate-600 text-sm leading-relaxed">
+      Керівник фізичного виховання коледжу - Павло Мотрій. На
+      <a href="https://agrokoledg.poltava.ua/sportivno-masova-robota/" class="text-sportDark font-bold" style="text-decoration: underline">сторінці спортивно-масової роботи коледжу</a>
+      також представлені баскетбол, настільний теніс та легка атлетика. Актуальні відомості про регулярні заняття за цими напрямами уточнюються.
+    </p>
   </div>
 </section>
