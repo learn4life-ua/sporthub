@@ -4,7 +4,7 @@ const tabs = {
   home: { data: ['challenges', 'sections', 'sport-news'], init: initHome },
   portfolio: { data: ['portfolio'], init: initPortfolio },
   nmk: {
-    data: ['nmk/fizkultura', 'nmk/fizvyh', 'nmk/zakhyst-ukrainy', 'nmk/osnovy-sprotyvu'],
+    data: ['nmk/fizkultura', 'nmk/fizvyh'],
     init: initNMK
   },
   safety: { data: ['safety/rules', 'safety/first-aid', 'safety/test'], init: initSafety },
@@ -92,7 +92,7 @@ async function startSite(read) {
 }
 
 async function readSiteFile(path) {
-  const version = path === 'content/sport-news.json' ? '?v=20261229-6' : '?v=20261229-12';
+  const version = path === 'content/sport-news.json' ? '?v=20261229-6' : '?v=20261229-13';
   // Добірка оновлюється незалежно від основного коду. Перевіряємо статичний JSON на GitHub, не WordPress.
   const response = await fetch('./' + path + version, path === 'content/sport-news.json' ? { cache: 'no-cache' } : undefined);
   if (!response.ok) throw new Error('Не вдалося відкрити ' + path);

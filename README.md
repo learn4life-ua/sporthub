@@ -2,7 +2,7 @@
 
 [Відкрити сайт](https://learn4life-ua.github.io/sporthub/) · [Навчально-методичні комплекси](https://learn4life-ua.github.io/sporthub/#nmk)
 
-Навчальний простір коледжу для фізичного виховання. Тут є розклад секцій, матеріали чотирьох дисциплін, інструктаж, таймер тренувань, калькулятори, поради, трекер і вікторина.
+Навчальний простір коледжу для фізичного виховання. Тут є розклад секцій, матеріали двох дисциплін, інструктаж, таймер тренувань, калькулятори, поради, трекер і вікторина.
 
 **Викладачам** · [Як редагувати матеріали](docs/editing.md)  
 **Відповідальному за сайт** · [Як опублікувати й підключити редактор](docs/publishing.md)
@@ -15,12 +15,9 @@
 |---|---|---|---|
 | 1 | Фізична культура | [fizkultura.json](content/nmk/fizkultura.json) | [Відкрити](https://learn4life-ua.github.io/sporthub/#nmk/fizkultura) |
 | 2 | Фізичне виховання | [fizvyh.json](content/nmk/fizvyh.json) | [Відкрити](https://learn4life-ua.github.io/sporthub/#nmk/fizvyh) |
-| 3 | Захист України | [zakhyst-ukrainy.json](content/nmk/zakhyst-ukrainy.json) | [Відкрити](https://learn4life-ua.github.io/sporthub/#nmk/zakhyst-ukrainy) |
-| 4 | Основи національного спротиву | [osnovy-sprotyvu.json](content/nmk/osnovy-sprotyvu.json) | [Відкрити](https://learn4life-ua.github.io/sporthub/#nmk/osnovy-sprotyvu) |
 
 Щоб надіслати колезі пряме посилання, відкрийте на опублікованому сайті потрібну дисципліну та скопіюйте адресу з браузера.
 
-Для третьої і четвертої дисциплін додано [модельну програму «Захист України»](https://mon.gov.ua/static-objects/mon/sites/1/zagalna%20serednya/programy-10-11-klas/2025/np-zakhyst-ukrayiny-modelna-navch-prohrama-intehrovanyy-kurs-11-04-2025.pdf) і [наказ МОН про типову програму «Основи національного спротиву»](https://mon.gov.ua/npa/pro-zatverdzhennia-typovoi-prohramy-navchalnoi-dystsypliny-osnovy-natsionalnoho-sprotyvu). Завдання та самоперевірка є прикладами для обговорення. Кількість годин, модулі та форму контролю можна заповнити за навчальним планом коледжу.
 
 ## Де змінювати матеріали
 

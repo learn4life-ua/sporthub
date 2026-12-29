@@ -31,7 +31,9 @@ function showCurrentTab() {
     } else link.removeAttribute('aria-current');
   }
   if (tab === 'nmk' && nmkDisciplines?.length && document.getElementById('nmk-disciplines-bar')) {
-    const course = nmkDisciplines.find(d => d.id === detail) || nmkDisciplines[0];
+    const match = nmkDisciplines.find(d => d.id === detail);
+    const course = match || nmkDisciplines[0];
+    if (detail && !match) history.replaceState(null, '', '#nmk/' + course.id);
     selectNMKDiscipline(course.id, true);
   }
   if (tab === 'calculators' && document.getElementById('calc-panel-norms')) {
