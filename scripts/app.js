@@ -1,0 +1,120 @@
+// Порядок файлів НМК визначає порядок дисциплін у меню.
+const calcTabs = ['norms', 'ruffier', 'hr', 'selfcontrol'];
+const tabs = {
+  home: { data: ['challenges', 'sections'], init: initHome },
+  nmk: {
+    data: ['nmk/fizkultura', 'nmk/fizvyh', 'nmk/zakhyst-ukrainy', 'nmk/osnovy-sprotyvu'],
+    init: initNMK
+  },
+  safety: { data: ['safety/rules', 'safety/first-aid', 'safety/test'], init: initSafety },
+  timer: { data: ['timer'], init: initTimer },
+  calculators: { data: ['norms'], init: initCalculators },
+  tips: { data: ['daily-tips', 'tips'], init: initTips },
+  tracker: { data: ['week'], init: initTracker },
+  quiz: { data: ['quiz'], init: initQuiz }
+};
+
+async function loadContent(name, read) {
+  const path = 'content/' + name + '.json';
+  const text = await read(path);
+  try {
+    const data = JSON.parse(text.replace(/^\uFEFF/, ''));
+    checkContent(name, data);
+    return data;
+  } catch (error) {
+    const issue = error instanceof SyntaxError ? 'Помилка у форматі JSON.' : error.message;
+    throw new Error(path + ' — ' + issue);
+  }
+}
+
+async function loadTab(name, read) {
+  const section = tabs[name];
+  const html = id => read('sections/' + id + '.html');
+  try {
+    const [view, values, parts] = await Promise.all([
+      html(name),
+      Promise.all(section.data.map(id => loadContent(id, read))),
+      name === 'calculators' ? Promise.all(calcTabs.map(id => html('calculators/' + id))) : []
+    ]);
+    return { view, values, parts };
+  } catch (error) {
+    return { error };
+  }
+}
+
+function showTabError(id, error) {
+  const message = document.createElement('section');
+  message.id = 'tab-' + id;
+  message.className = 'tab-panel load-error';
+  message.innerHTML = '<h2>Розділ тимчасово недоступний</h2><p></p>';
+  message.querySelector('p').textContent = error.message;
+  document.getElementById('app').append(message);
+}
+
+async function startSite(read) {
+  const names = Object.keys(tabs);
+  const app = document.getElementById('app');
+  try {
+    const [header, footer, pages] = await Promise.all([
+      read('sections/header.html'), read('sections/footer.html'),
+      Promise.all(names.map(name => loadTab(name, read)))
+    ]);
+    app.insertAdjacentHTML('beforebegin', header);
+    app.insertAdjacentHTML('afterend', footer);
+    pages.forEach(({ view, values, parts, error }, index) => {
+      const id = names[index];
+      if (error) return showTabError(id, error);
+      app.insertAdjacentHTML('beforeend', view);
+      const panel = document.getElementById('tab-' + id);
+      try {
+        if (!panel) throw new Error('Перевірте sections/' + id + '.html.');
+        if (parts.length) panel.insertAdjacentHTML('beforeend', parts.join('\n'));
+        tabs[id].init(...values);
+      } catch (exception) {
+        panel?.remove();
+        showTabError(id, exception);
+        console.error(exception);
+      }
+    });
+    app.hidden = false;
+    document.getElementById('start').remove();
+    initNavigation();
+  } catch (error) {
+    const message = document.getElementById('start-message');
+    if (message) message.textContent = error.message;
+    else console.error(error);
+  }
+}
+
+async function readSiteFile(path) {
+  const response = await fetch('./' + path);
+  if (!response.ok) throw new Error('Не вдалося відкрити ' + path);
+  return response.text();
+}
+
+// Для локального перегляду Chrome та Edge надають доступ до вибраної папки.
+// Читаються лише перелічені вище файли. Відправлення даних на сервер відсутнє.
+function chooseFolder() {
+  const picker = document.getElementById('local-project');
+  document.getElementById('start-message').textContent =
+    'Виберіть розпаковану папку проєкту, у якій лежить index.html. Браузер прочитає розділи й матеріали на цьому пристрої.';
+  picker.parentElement.hidden = false;
+  picker.addEventListener('change', () => {
+    const files = new Map(Array.from(picker.files, file =>
+      [file.webkitRelativePath.split('/').slice(1).join('/'), file]));
+    startSite(async path => {
+      if (!files.has(path)) throw new Error('Не знайдено ' + path + '. Виберіть папку, що містить index.html.');
+      return files.get(path).text();
+    });
+  });
+}
+
+if (location.protocol === 'file:') {
+  chooseFolder();
+} else {
+  const fonts = document.createElement('link');
+  fonts.rel = 'stylesheet';
+  fonts.href = 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap';
+  document.head.append(fonts);
+  startSite(readSiteFile);
+}

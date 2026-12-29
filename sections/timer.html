@@ -1,0 +1,94 @@
+<section id="tab-timer" class="tab-panel space-y-6">
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+    <div>
+      <h2 class="font-heading text-2xl sm:text-3xl font-black text-sportDark">
+        Спортивний таймер тренувань
+      </h2>
+      <p class="text-slate-600 text-sm sm:text-base mt-1">
+        Обери готовий комплекс і тренуйся за інтервальним електронним табло зі звуковими підказками.
+      </p>
+    </div>
+
+    <button type="button" onclick="toggleTimerSound()" class="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-sportOrange text-xs sm:text-sm font-bold text-sportDark shadow-sm transition-all">
+      <svg class="w-4 h-4 text-sportOrange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+      <span id="sound-label">Звук: Увімкнено</span>
+    </button>
+  </div>
+
+  <!-- 3 Workout Presets -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <button type="button" data-preset="warmup" onclick="selectTimerPreset('warmup')" class="preset-btn text-left bg-white p-5 rounded-2xl shadow-sm border-2 border-sportOrange transition-all">
+      <div class="flex items-center justify-between gap-2 mb-1">
+        <span class="font-heading font-extrabold text-base text-sportDark"></span>
+        <span class="text-xs font-black px-2 py-0.5 rounded-lg bg-sportOrange/15 text-sportOrange"></span>
+      </div>
+      <p class="text-xs text-slate-500"></p>
+    </button>
+
+    <button type="button" data-preset="tabata" onclick="selectTimerPreset('tabata')" class="preset-btn text-left bg-white p-5 rounded-2xl shadow-sm border-2 border-transparent hover:border-slate-300 transition-all">
+      <div class="flex items-center justify-between gap-2 mb-1">
+        <span class="font-heading font-extrabold text-base text-sportDark"></span>
+        <span class="text-xs font-black px-2 py-0.5 rounded-lg bg-sportBlue/15 text-sportBlue"></span>
+      </div>
+      <p class="text-xs text-slate-500"></p>
+    </button>
+
+    <button type="button" data-preset="back" onclick="selectTimerPreset('back')" class="preset-btn text-left bg-white p-5 rounded-2xl shadow-sm border-2 border-transparent hover:border-slate-300 transition-all">
+      <div class="flex items-center justify-between gap-2 mb-1">
+        <span class="font-heading font-extrabold text-base text-sportDark"></span>
+        <span class="text-xs font-black px-2 py-0.5 rounded-lg bg-sportLime/15 text-sportLime"></span>
+      </div>
+      <p class="text-xs text-slate-500"></p>
+    </button>
+  </div>
+
+  <!-- Electronic Scoreboard & Exercise Queue -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <div class="lg:col-span-7 scoreboard-panel text-white rounded-3xl p-6 sm:p-8 border border-slate-700/80 flex flex-col items-center text-center space-y-5">
+      <span id="timer-phase-badge" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold uppercase tracking-wider bg-sportOrange/20 text-sportOrange border border-sportOrange/40">
+        Готовий до старту
+      </span>
+
+      <!-- Circular SVG Progress Ring -->
+      <div class="relative w-56 h-56 flex items-center justify-center">
+        <svg class="w-full h-full" viewBox="0 0 220 220" aria-hidden="true">
+          <circle cx="110" cy="110" r="96" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="12"></circle>
+          <circle id="timer-ring" class="timer-ring-circle" cx="110" cy="110" r="96" fill="none" stroke="#FF5722" stroke-width="12" stroke-linecap="round" stroke-dasharray="603.19" stroke-dashoffset="0"></circle>
+        </svg>
+        <div class="absolute inset-0 flex flex-col items-center justify-center">
+          <div id="timer-digits" class="font-heading font-black text-5xl tracking-tight text-white">00:30</div>
+          <div id="timer-step-counter" class="text-xs font-bold text-slate-400 mt-1">Вправа 1 з 5</div>
+        </div>
+      </div>
+
+      <div class="space-y-1.5 max-w-md">
+        <h3 id="timer-exercise-name" class="font-heading font-extrabold text-xl sm:text-2xl text-white">Обертання суглобів</h3>
+        <p id="timer-exercise-tip" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+      </div>
+
+      <!-- Controls -->
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <button type="button" id="btn-timer-start" onclick="startTimer()" class="px-7 py-3 rounded-2xl bg-sportOrange hover:bg-sportOrangeHover text-white font-extrabold text-sm shadow-lg shadow-sportOrange/30 transition-all active:scale-95">
+          Старт
+        </button>
+        <button type="button" id="btn-timer-pause" onclick="pauseTimer()" class="hidden px-7 py-3 rounded-2xl bg-sportLime hover:bg-sportLimeBright text-sportDark font-extrabold text-sm shadow-lg transition-all active:scale-95">
+          Пауза
+        </button>
+        <button type="button" onclick="nextTimerExercise()" class="px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm border border-white/15 transition-all active:scale-95">
+          Наступна &rarr;
+        </button>
+        <button type="button" onclick="resetTimer()" class="px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/20 text-slate-300 font-bold text-sm border border-white/15 transition-all active:scale-95">
+          Скинути
+        </button>
+      </div>
+    </div>
+
+    <!-- Exercise Queue -->
+    <div class="lg:col-span-5 bg-white rounded-3xl p-6 shadow-md border border-slate-200/80 space-y-4">
+      <h3 class="font-heading font-extrabold text-lg text-sportDark">Черга вправ комплексу</h3>
+      <ul id="timer-queue-list" class="space-y-2.5">
+
+      </ul>
+    </div>
+  </div>
+</section>

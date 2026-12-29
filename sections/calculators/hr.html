@@ -1,0 +1,31 @@
+<div id="calc-panel-hr" class="calc-subpanel hidden space-y-5">
+  <div class="max-w-2xl mx-auto bg-white rounded-3xl p-6 sm:p-7 shadow-md border border-slate-200/80 space-y-6">
+    <div class="space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="font-heading font-extrabold text-xl text-sportDark">Пульсові зони тренувань</h3>
+        <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-sportOrange/15 text-sportOrange">Макс. ЧСС</span>
+      </div>
+      <p class="text-sm text-slate-600 leading-relaxed">
+        Вкажи свій вік, щоб дізнатися максимальний пульс (220 - вік) та 5 тренувальних зон у ударах за хвилину.
+      </p>
+
+      <form id="hr-form" onsubmit="calculateHRZones(event)" class="flex flex-col sm:flex-row gap-3 items-end">
+        <div class="w-full sm:flex-1">
+          <label for="age-input" class="block text-xs font-bold text-sportDark mb-1">Твій вік (14 - 70 років)</label>
+          <input id="age-input" type="number" min="14" max="70" value="17" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sportDark font-bold focus:border-sportOrange outline-none" />
+        </div>
+        <button type="submit" class="w-full sm:w-auto py-2.5 px-6 rounded-xl bg-sportDark hover:bg-sportSlate text-white font-extrabold text-sm shadow-md transition-all active:scale-95">
+          Оновити зони
+        </button>
+      </form>
+    </div>
+
+    <div class="space-y-3">
+      <div class="flex items-center justify-between bg-sportBg px-4 py-3 rounded-xl border border-slate-200">
+        <span class="text-sm font-bold text-slate-600">Максимальний пульс (100%):</span>
+        <span id="max-hr-value" class="font-heading font-black text-2xl text-sportOrange">203 уд/хв</span>
+      </div>
+      <div id="hr-zones-list" class="space-y-2.5"></div>
+    </div>
+  </div>
+</div>

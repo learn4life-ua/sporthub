@@ -1,0 +1,63 @@
+<section id="tab-nmk" class="tab-panel space-y-6">
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+    <div>
+      <h2 class="font-heading text-2xl sm:text-3xl font-black text-sportDark">
+        Навчально-методичні комплекси (НМК)
+      </h2>
+      <p class="text-slate-600 text-sm sm:text-base mt-1">
+        Обери дисципліну, щоб переглянути програму, завдання та запитання для самоперевірки.
+      </p>
+    </div>
+
+    <div class="w-full md:w-72">
+      <label for="nmk-search" class="sr-only">Пошук матеріалів НМК</label>
+      <input id="nmk-search" type="search" oninput="renderNMKComponents()" placeholder="Пошук у матеріалах НМК..." class="w-full px-4 py-2.5 rounded-2xl bg-white border border-slate-300 text-sm font-semibold text-sportDark focus:border-sportBlue outline-none shadow-sm" />
+    </div>
+  </div>
+
+  <!-- 4 Disciplines Selector -->
+  <div id="nmk-disciplines-bar" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+
+  </div>
+
+  <!-- Active Discipline Passport -->
+  <div id="nmk-passport" class="stadium-header text-white rounded-3xl p-6 shadow-lg border border-slate-800">
+
+  </div>
+
+  <!-- NMK Components Grid -->
+  <div id="nmk-components-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+  </div>
+</section>
+
+<!-- NMK Material Modal -->
+<div id="nmk-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-sportDark/75 backdrop-blur-sm p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="nmk-modal-title" onclick="handleNMKModalBackdrop(event)">
+  <div class="bg-white rounded-3xl w-full max-w-3xl max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+    <div class="stadium-header text-white px-6 py-5 flex items-start justify-between gap-4">
+      <div>
+        <span id="nmk-modal-discipline" class="inline-block text-xs font-extrabold uppercase tracking-wider text-sportBlue mb-1">Дисципліна</span>
+        <h3 id="nmk-modal-title" class="font-heading font-black text-xl sm:text-2xl text-white leading-tight">Назва блоку НМК</h3>
+      </div>
+      <button type="button" onclick="closeNMKModal()" aria-label="Закрити вікно" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-sportOrange text-white flex items-center justify-center transition-all shrink-0">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+
+    <div id="nmk-modal-body" class="p-6 overflow-y-auto space-y-4 text-sm text-slate-700 leading-relaxed flex-1"></div>
+
+    <div class="px-6 py-4 bg-sportBg border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap gap-2.5">
+        <button type="button" onclick="printNMKModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sportBlue hover:bg-sportBlueDeep text-white font-bold text-xs sm:text-sm shadow-sm transition-all active:scale-95">
+          <span>Друкувати / Зберегти як PDF</span>
+        </button>
+        <button type="button" onclick="copyNMKModalText()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-sportDark border border-slate-300 font-bold text-xs sm:text-sm transition-all active:scale-95">
+          <span>Копіювати структуру</span>
+        </button>
+      </div>
+      <button type="button" onclick="closeNMKModal()" class="px-4 py-2.5 rounded-xl bg-sportDark hover:bg-sportSlate text-white font-bold text-xs sm:text-sm transition-all">
+        Закрити
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,28 @@
+<section id="tab-tips" class="tab-panel space-y-6">
+  <!-- Tip of the Day Banner -->
+  <div class="stadium-header text-white rounded-3xl p-6 sm:p-8 shadow-lg border border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-5">
+    <div class="space-y-2 max-w-2xl">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sportLime/20 text-sportLimeBright text-xs font-extrabold uppercase tracking-wider">
+        Порада дня
+      </span>
+      <h2 id="tip-of-day-title" class="font-heading font-black text-xl sm:text-2xl text-white"></h2>
+      <p id="tip-of-day-text" class="text-sm sm:text-base text-slate-300 leading-relaxed"></p>
+    </div>
+    <button type="button" onclick="generateTipOfDay()" class="shrink-0 px-5 py-3 rounded-2xl bg-sportOrange hover:bg-sportOrangeHover text-white font-extrabold text-sm shadow-md transition-all active:scale-95">
+      Інша порада
+    </button>
+  </div>
+
+  <!-- Categories & Favorites Filter -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <div id="tips-categories" class="flex flex-wrap gap-2" role="group" aria-label="Категорії порад"></div>
+
+    <button type="button" id="tips-fav-filter-btn" onclick="toggleTipsFavoritesFilter()" class="self-start sm:self-auto shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-slate-200 text-sportDark text-xs sm:text-sm font-bold transition-all">
+      <svg id="tips-fav-filter-icon" class="w-4 h-4 text-sportOrange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+      <span id="tips-fav-filter-label">Тільки обрані (0)</span>
+    </button>
+  </div>
+
+  <!-- Tips Grid -->
+  <div id="tips-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+</section>

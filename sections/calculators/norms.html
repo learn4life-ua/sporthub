@@ -1,0 +1,167 @@
+<div id="calc-panel-norms" class="calc-subpanel space-y-6">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <!-- Input Form Column -->
+    <div class="lg:col-span-5 bg-white rounded-3xl p-6 shadow-md border border-slate-200/80 space-y-5">
+      <div>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-sportOrange/15 text-sportOrange text-xs font-extrabold uppercase tracking-wider mb-2">
+          Самоперевірка до заліку
+        </span>
+        <h3 class="font-heading font-extrabold text-xl text-sportDark">
+          Параметри студента та результати
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1">
+          Можна заповнити як усі 5 полів, так і лише ті нормативи, які ти вже здав.
+        </p>
+      </div>
+
+      <!-- Gender & Course (1-4) -->
+      <div class="space-y-3">
+        <div class="space-y-1.5">
+          <span class="block text-xs font-extrabold text-sportDark uppercase tracking-wide">Стать</span>
+          <div class="grid grid-cols-2 gap-1.5 bg-sportBg p-1 rounded-xl border border-slate-200">
+            <button type="button" id="norms-gender-male" onclick="setNormsGender('male')" class="py-2 px-3 rounded-lg text-xs font-extrabold bg-sportDark text-white shadow-sm transition-all">
+              Юнаки
+            </button>
+            <button type="button" id="norms-gender-female" onclick="setNormsGender('female')" class="py-2 px-3 rounded-lg text-xs font-bold text-slate-600 hover:text-sportDark transition-all">
+              Дівчата
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <span class="block text-xs font-extrabold text-sportDark uppercase tracking-wide">Курс навчання</span>
+          <div class="grid grid-cols-4 gap-1.5 bg-sportBg p-1 rounded-xl border border-slate-200">
+            <button type="button" data-course="1" onclick="setNormsCourse('1')" class="norms-course-btn py-2 px-2 rounded-lg text-xs font-extrabold bg-sportBlue text-white shadow-sm transition-all">1 курс</button>
+            <button type="button" data-course="2" onclick="setNormsCourse('2')" class="norms-course-btn py-2 px-2 rounded-lg text-xs font-bold text-slate-600 hover:text-sportDark transition-all">2 курс</button>
+            <button type="button" data-course="3" onclick="setNormsCourse('3')" class="norms-course-btn py-2 px-2 rounded-lg text-xs font-bold text-slate-600 hover:text-sportDark transition-all">3 курс</button>
+            <button type="button" data-course="4" onclick="setNormsCourse('4')" class="norms-course-btn py-2 px-2 rounded-lg text-xs font-bold text-slate-600 hover:text-sportDark transition-all">4 курс</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 Norm Inputs -->
+      <form id="norms-form" onsubmit="calculateNorms(event)" class="space-y-3.5">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <label for="norm-run100" class="text-xs sm:text-sm font-bold text-sportDark">1. Біг 100 м (сек)</label>
+            <span id="hint-run100" class="text-[11px] font-bold text-slate-400"></span>
+          </div>
+          <input id="norm-run100" type="number" step="0.1" min="10" max="25" placeholder="Наприклад: 14.2" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sportDark font-bold focus:border-sportOrange outline-none" />
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <label for="norm-jump" class="text-xs sm:text-sm font-bold text-sportDark">2. Стрибок у довжину з місця (см)</label>
+            <span id="hint-jump" class="text-[11px] font-bold text-slate-400"></span>
+          </div>
+          <input id="norm-jump" type="number" step="1" min="100" max="320" placeholder="Наприклад: 215" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sportDark font-bold focus:border-sportOrange outline-none" />
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <label for="norm-pushups" class="text-xs sm:text-sm font-bold text-sportDark">3. Згинання-розгинання рук (разів)</label>
+            <span id="hint-pushups" class="text-[11px] font-bold text-slate-400"></span>
+          </div>
+          <input id="norm-pushups" type="number" step="1" min="0" max="120" placeholder="Наприклад: 28" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sportDark font-bold focus:border-sportOrange outline-none" />
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <label for="norm-abs" class="text-xs sm:text-sm font-bold text-sportDark">4. Піднімання тулуба за 1 хв (разів)</label>
+            <span id="hint-abs" class="text-[11px] font-bold text-slate-400"></span>
+          </div>
+          <input id="norm-abs" type="number" step="1" min="0" max="100" placeholder="Наприклад: 44" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sportDark font-bold focus:border-sportOrange outline-none" />
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <label for="norm-flex" class="text-xs sm:text-sm font-bold text-sportDark">5. Нахил тулуба вперед сидячи (см)</label>
+            <span id="hint-flex" class="text-[11px] font-bold text-slate-400"></span>
+          </div>
+          <input id="norm-flex" type="number" step="1" min="-15" max="35" placeholder="Наприклад: 11" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sportDark font-bold focus:border-sportOrange outline-none" />
+        </div>
+
+        <div class="pt-2 space-y-2.5">
+          <button type="submit" class="w-full py-3 px-5 rounded-2xl bg-sportOrange hover:bg-sportOrangeHover text-white font-extrabold text-sm shadow-lg shadow-sportOrange/25 transition-all hover:-translate-y-0.5 active:scale-95">
+            Розрахувати нормативи
+          </button>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" onclick="fillNormsExample()" class="py-2.5 px-3 rounded-xl bg-sportBg hover:bg-slate-200 text-sportDark font-bold text-xs sm:text-sm transition-all">
+              Заповнити приклад
+            </button>
+            <button type="button" onclick="clearNormsForm()" class="py-2.5 px-3 rounded-xl bg-white border border-slate-200 hover:border-sportRed hover:text-sportRed text-slate-600 font-bold text-xs sm:text-sm transition-all">
+              Очистити
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Results Column -->
+    <div class="lg:col-span-7 space-y-5">
+      <!-- Last Saved Record Banner -->
+      <div id="norms-saved-banner" class="hidden bg-white rounded-2xl p-4 border border-sportBlue/30 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="text-xs sm:text-sm text-slate-600">
+          <span class="font-extrabold text-sportBlue">Останній збережений замір:</span>
+          <span id="norms-saved-text" class="font-bold text-sportDark ml-1"></span>
+        </div>
+        <span id="norms-dynamics-badge" class="hidden self-start sm:self-auto text-xs font-extrabold px-2.5 py-1 rounded-lg"></span>
+      </div>
+
+      <!-- Empty State -->
+      <div id="norms-empty-state" class="bg-white rounded-3xl p-8 text-center shadow-md border border-slate-200/80 space-y-3">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-sportOrange/15 text-sportOrange flex items-center justify-center">
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+        </div>
+        <h4 class="font-heading font-extrabold text-lg text-sportDark">Введи результати для розрахунку</h4>
+        <p class="text-sm text-slate-500 max-w-md mx-auto">
+          Вкажи хоча б один норматив ліворуч або натисни «Заповнити приклад», щоб побачити детальний розбір і рекомендації до заліку.
+        </p>
+      </div>
+
+      <!-- Active Results Container -->
+      <div id="norms-results-box" class="hidden space-y-5">
+        <div class="scoreboard-panel text-white rounded-3xl p-6 border border-slate-700/80 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span id="norms-profile-tag" class="inline-block text-xs font-extrabold uppercase tracking-wider text-sportBlue"></span>
+              <h3 id="norms-status-title" class="font-heading font-black text-xl sm:text-2xl text-white mt-0.5"></h3>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="bg-white/10 border border-white/15 rounded-2xl px-4 py-2 text-center">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-300">5-бальна</div>
+                <div id="norms-avg-5" class="font-heading font-black text-2xl text-sportLimeBright">0.0</div>
+              </div>
+              <div class="bg-white/10 border border-white/15 rounded-2xl px-4 py-2 text-center">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-300">12-бальна</div>
+                <div id="norms-avg-12" class="font-heading font-black text-2xl text-sportOrange">0</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2.5 pt-1">
+            <button type="button" onclick="saveNormsRecord()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sportLime hover:bg-sportLimeBright text-sportDark font-extrabold text-xs sm:text-sm transition-all active:scale-95">
+              <span>Зберегти мій замір</span>
+            </button>
+            <button type="button" onclick="printNormsProtocol()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sportBlue hover:bg-sportBlueDeep text-white font-bold text-xs sm:text-sm transition-all active:scale-95">
+              <span>Друкувати протокол (PDF)</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 shadow-md border border-slate-200/80 space-y-4">
+          <h4 class="font-heading font-extrabold text-lg text-sportDark">Деталізація по нормативах</h4>
+          <div id="norms-breakdown-list" class="space-y-3.5"></div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 shadow-md border-l-4 border-sportOrange space-y-3">
+          <h4 class="font-heading font-extrabold text-lg text-sportDark flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-sportOrange"></span>
+            <span>Що підтягнути до заліку</span>
+          </h4>
+          <div id="norms-improve-list" class="space-y-2.5 text-sm text-slate-700"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

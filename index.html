@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>СпортХаб - Інтерактивний простір фізичного виховання</title>
+  <meta name="description" content="СпортХаб коледжу. Секції, навчальні матеріали, тренування, нормативи, самоконтроль і спортивна вікторина.">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="styles/site.css">
+  <script defer src="scripts/common.js"></script>
+  <script defer src="scripts/home.js"></script>
+  <script defer src="scripts/nmk.js"></script>
+  <script defer src="scripts/safety.js"></script>
+  <script defer src="scripts/timer.js"></script>
+  <script defer src="scripts/calculators.js"></script>
+  <script defer src="scripts/norms.js"></script>
+  <script defer src="scripts/selfcontrol.js"></script>
+  <script defer src="scripts/tips.js"></script>
+  <script defer src="scripts/tracker.js"></script>
+  <script defer src="scripts/quiz.js"></script>
+  <script defer src="scripts/check-content.js"></script>
+  <script defer src="scripts/navigation.js"></script>
+  <script defer src="scripts/app.js"></script>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-sportOrange selection:text-white">
+  <div id="start" class="start-panel" role="status">
+    <h1>Спорт<span class="text-sportOrange">Хаб</span></h1>
+    <p id="start-message">Завантажуємо розділи…</p>
+    <label class="folder-choice" hidden>
+      Вибрати папку «SportHub»
+      <input class="sr-only" id="local-project" type="file" webkitdirectory multiple>
+    </label>
+    <noscript>Для роботи сайту увімкніть JavaScript у браузері.</noscript>
+  </div>
+  <main id="app" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8" hidden></main>
+  <!-- Dedicated Clean Print Area (only visible during @media print) -->
+  <div id="print-area" aria-hidden="true"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300 bg-sportDark text-white px-4 py-3 rounded-2xl shadow-xl border border-sportOrange/40 text-sm font-bold flex items-center gap-2">
+    <span class="w-2.5 h-2.5 rounded-full bg-sportLimeBright"></span>
+    <span id="toast-msg">Повідомлення</span>
+  </div>
+</body>
+</html>

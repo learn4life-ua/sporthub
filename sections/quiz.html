@@ -1,0 +1,57 @@
+<section id="tab-quiz" class="tab-panel space-y-6">
+  <div>
+    <h2 class="font-heading text-2xl sm:text-3xl font-black text-sportDark">
+      Спорт-вікторина
+    </h2>
+    <p class="text-slate-600 text-sm sm:text-base mt-1">
+      Перевір свої знання з фізичного виховання, розминки, гідратації та спортивних ігор.
+    </p>
+  </div>
+
+  <div class="max-w-3xl mx-auto bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-slate-200/80">
+    <div id="quiz-active" class="space-y-6">
+      <div class="space-y-2">
+        <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-slate-500">
+          <span id="quiz-progress-text"></span>
+          <span id="quiz-score-live" class="text-sportLime font-extrabold">Бали: 0</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+          <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-sportOrange to-sportBlue rounded-full transition-all duration-300" style="width: 14%;"></div>
+        </div>
+      </div>
+
+      <h3 id="quiz-question" class="font-heading font-extrabold text-xl sm:text-2xl text-sportDark leading-snug"></h3>
+      <div id="quiz-options" class="space-y-3"></div>
+
+      <div id="quiz-feedback" class="hidden rounded-2xl p-4 border text-sm leading-relaxed">
+        <p id="quiz-feedback-title" class="font-heading font-extrabold mb-1"></p>
+        <p id="quiz-feedback-text"></p>
+      </div>
+
+      <div class="flex justify-end">
+        <button type="button" id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden px-6 py-3 rounded-2xl bg-sportDark hover:bg-sportSlate text-white font-extrabold text-sm shadow-md transition-all active:scale-95">
+          Наступне питання
+        </button>
+      </div>
+    </div>
+
+    <div id="quiz-result" class="hidden text-center py-6 space-y-5">
+      <div class="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-br from-sportOrange to-sportOrangeHover text-white flex items-center justify-center shadow-lg shadow-sportOrange/30">
+        <svg class="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>
+      </div>
+      <div class="space-y-1">
+        <p class="text-sm font-extrabold uppercase tracking-wider text-sportBlue">Вікторину завершено</p>
+        <h3 id="quiz-final-rank" class="font-heading font-black text-2xl sm:text-3xl text-sportDark"></h3>
+      </div>
+      <p class="text-lg font-bold text-slate-700">
+        Твій результат: <span id="quiz-final-score" class="text-sportLime font-heading font-black text-2xl"></span>
+      </p>
+      <p id="quiz-final-msg" class="text-sm text-slate-600 max-w-md mx-auto leading-relaxed"></p>
+      <div class="pt-2">
+        <button type="button" onclick="restartQuiz()" class="px-7 py-3.5 rounded-2xl bg-sportOrange hover:bg-sportOrangeHover text-white font-extrabold text-sm shadow-md shadow-sportOrange/25 transition-all active:scale-95">
+          Пройти ще раз
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

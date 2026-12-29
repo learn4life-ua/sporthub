@@ -1,0 +1,660 @@
+# СпортХаб. Українські назви полів для редактора Pages CMS.
+content:
+  - type: group
+    name: nmk
+    label: Навчально-методичні комплекси
+    items:
+      - type: file
+        name: nmk-fizkultura
+        label: 1. Фізична культура
+        path: content/nmk/fizkultura.json
+        operations: false
+        fields:
+          - name: shortTitle
+            label: Назва дисципліни
+            type: string
+            required: true
+          - name: subtitle
+            label: Підзаголовок
+            type: string
+            required: true
+          - name: hours
+            label: Години та кредити
+            type: string
+          - name: modules
+            label: Модулі
+            type: string
+          - name: control
+            label: Форма контролю
+            type: string
+          - name: components
+            component: material
+          - name: id
+            label: Код дисципліни
+            type: string
+            hidden: true
+      - type: file
+        name: nmk-fizvyh
+        label: 2. Фізичне виховання
+        path: content/nmk/fizvyh.json
+        operations: false
+        fields:
+          - name: shortTitle
+            label: Назва дисципліни
+            type: string
+            required: true
+          - name: subtitle
+            label: Підзаголовок
+            type: string
+            required: true
+          - name: hours
+            label: Години та кредити
+            type: string
+          - name: modules
+            label: Модулі
+            type: string
+          - name: control
+            label: Форма контролю
+            type: string
+          - name: components
+            component: material
+          - name: id
+            label: Код дисципліни
+            type: string
+            hidden: true
+      - type: file
+        name: nmk-zakhyst-ukrainy
+        label: 3. Захист України
+        path: content/nmk/zakhyst-ukrainy.json
+        operations: false
+        fields:
+          - name: shortTitle
+            label: Назва дисципліни
+            type: string
+            required: true
+          - name: subtitle
+            label: Підзаголовок
+            type: string
+            required: true
+          - name: hours
+            label: Години та кредити
+            type: string
+          - name: modules
+            label: Модулі
+            type: string
+          - name: control
+            label: Форма контролю
+            type: string
+          - name: components
+            component: material
+          - name: id
+            label: Код дисципліни
+            type: string
+            hidden: true
+      - type: file
+        name: nmk-osnovy-sprotyvu
+        label: 4. Основи національного спротиву
+        path: content/nmk/osnovy-sprotyvu.json
+        operations: false
+        fields:
+          - name: shortTitle
+            label: Назва дисципліни
+            type: string
+            required: true
+          - name: subtitle
+            label: Підзаголовок
+            type: string
+            required: true
+          - name: hours
+            label: Години та кредити
+            type: string
+          - name: modules
+            label: Модулі
+            type: string
+          - name: control
+            label: Форма контролю
+            type: string
+          - name: components
+            component: material
+          - name: id
+            label: Код дисципліни
+            type: string
+            hidden: true
+  - type: group
+    name: home
+    label: Головна
+    items:
+      - type: file
+        name: sections
+        label: Секції та розклад
+        path: content/sections.json
+        operations: false
+        fields:
+          - name: sections
+            label: Секції
+            type: object
+            required: true
+            list:
+              min: 1
+              collapsible:
+                collapsed: true
+                summary: "{name}"
+            fields:
+              - name: name
+                label: Назва секції
+                type: string
+                required: true
+              - name: schedule
+                label: Розклад і місце занять
+                type: string
+                required: true
+              - name: short
+                label: Короткий опис
+                type: text
+                required: true
+              - name: develops
+                label: Що розвиває
+                type: text
+                required: true
+              - name: gear
+                label: Що взяти
+                type: text
+                required: true
+              - name: category
+                label: Група у фільтрі
+                type: select
+                required: true
+                options:
+                  values:
+                    - value: game
+                      label: Ігрові види
+                    - value: individual
+                      label: Індивідуальні
+                    - value: strength
+                      label: Сила та фітнес
+              - name: categoryLabel
+                label: Назва групи на картці
+                type: string
+                required: true
+              - name: id
+                component: key
+      - type: file
+        name: challenges
+        label: Виклики дня
+        path: content/challenges.json
+        operations: false
+        fields:
+          - name: challenges
+            label: Виклики
+            type: object
+            required: true
+            list:
+              min: 1
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - name: title
+                label: Назва
+                type: string
+                required: true
+              - name: desc
+                label: Опис вправи
+                type: text
+                required: true
+  - type: file
+    name: quiz
+    label: Спортивна вікторина
+    path: content/quiz.json
+    operations: false
+    fields:
+      - name: questions
+        component: question
+  - type: group
+    name: safety
+    label: Безпека
+    items:
+      - type: file
+        name: safety-rules
+        label: Правила за місцем занять
+        path: content/safety/rules.json
+        operations: false
+        fields:
+          - name: locations
+            label: Місця занять
+            type: object
+            required: true
+            list:
+              min: 1
+              collapsible:
+                collapsed: true
+                summary: "{name}"
+            fields:
+              - name: name
+                label: Назва
+                type: string
+                required: true
+              - name: rules
+                label: Правила
+                type: text
+                required: true
+                list:
+                  min: 1
+              - name: id
+                component: key
+      - type: file
+        name: safety-first-aid
+        label: Домедична допомога
+        path: content/safety/first-aid.json
+        operations: false
+        fields:
+          - name: protocols
+            label: Картки
+            type: object
+            required: true
+            list:
+              min: 1
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - name: title
+                label: Назва
+                type: string
+                required: true
+              - name: tag
+                label: Позначка
+                type: string
+                required: true
+              - name: doSteps
+                label: Дії
+                type: text
+                required: true
+                list:
+                  min: 1
+              - name: dontSteps
+                label: Застереження
+                type: text
+                required: true
+                list:
+                  min: 1
+              - name: id
+                component: key
+      - type: file
+        name: safety-test
+        label: Перевірка знань
+        path: content/safety/test.json
+        operations: false
+        fields:
+          - name: questions
+            component: question
+            list:
+              min: 5
+              max: 5
+              collapsible:
+                collapsed: true
+                summary: "{q}"
+  - type: file
+    name: timer
+    label: Таймер тренувань
+    path: content/timer.json
+    operations: false
+    fields:
+      - name: warmup
+        component: preset
+        label: Розминка перед парою
+      - name: tabata
+        component: preset
+        label: Табата-інтенсив
+      - name: back
+        component: preset
+        label: Перезавантаження спини
+  - type: file
+    name: week
+    label: Плани на тиждень
+    path: content/week.json
+    operations: false
+    fields:
+      - name: endurance
+        component: plan
+        label: Витривалість
+      - name: strength
+        component: plan
+        label: Сила
+      - name: back
+        component: plan
+        label: Здорова спина
+      - name: tone
+        component: plan
+        label: Загальний тонус
+  - type: group
+    name: advice
+    label: Поради
+    items:
+      - type: file
+        name: daily-tips
+        label: Поради дня
+        path: content/daily-tips.json
+        operations: false
+        fields:
+          - name: tips
+            label: Поради
+            type: object
+            required: true
+            list:
+              min: 1
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - name: title
+                label: Назва
+                type: string
+                required: true
+              - name: text
+                label: Текст
+                type: text
+                required: true
+      - type: file
+        name: tips
+        label: Поради для студентів
+        path: content/tips.json
+        operations: false
+        fields:
+          - name: tips
+            label: Картки
+            type: object
+            required: true
+            list:
+              min: 1
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - name: title
+                label: Назва
+                type: string
+                required: true
+              - name: summary
+                label: Короткий опис
+                type: text
+                required: true
+              - name: steps
+                label: Кроки
+                type: text
+                required: true
+                list:
+                  min: 1
+              - name: category
+                label: Група у фільтрі
+                type: select
+                required: true
+                options:
+                  values:
+                    - value: warmup
+                      label: Розминка
+                    - value: nutrition
+                      label: Харчування
+                    - value: recovery
+                      label: Відновлення
+                    - value: posture
+                      label: Постава
+                    - value: motivation
+                      label: Мотивація
+                    - value: smg
+                      label: СМГ / Бережний режим
+              - name: categoryLabel
+                label: Назва групи на картці
+                type: string
+                required: true
+              - name: id
+                component: key
+  - type: file
+    name: norms
+    label: Пороги оцінювання
+    path: content/norms.json
+    operations: false
+    fields:
+      - name: male
+        label: Хлопці
+        type: object
+        required: true
+        fields:
+          - name: "1"
+            component: thresholds
+            label: 1 курс
+          - name: "2"
+            component: thresholds
+            label: 2 курс
+          - name: "3"
+            component: thresholds
+            label: 3 курс
+          - name: "4"
+            component: thresholds
+            label: 4 курс
+      - name: female
+        label: Дівчата
+        type: object
+        required: true
+        fields:
+          - name: "1"
+            component: thresholds
+            label: 1 курс
+          - name: "2"
+            component: thresholds
+            label: 2 курс
+          - name: "3"
+            component: thresholds
+            label: 3 курс
+          - name: "4"
+            component: thresholds
+            label: 4 курс
+components:
+  key:
+    type: string
+    label: Код
+    required: true
+    description: Залиште код без змін. Для нового запису введіть унікальний код латиницею, наприклад sport-2.
+    pattern:
+      regex: ^[a-z0-9_-]+$
+      message: Дозволено малі латинські літери, цифри, дефіс і підкреслення.
+  material:
+    type: object
+    label: Матеріали дисципліни
+    list:
+      min: 1
+      collapsible:
+        collapsed: true
+        summary: "{title}"
+    required: true
+    fields:
+      - name: title
+        label: Назва
+        type: string
+        required: true
+      - name: badge
+        label: Позначка на картці
+        type: string
+        required: true
+      - name: summary
+        label: Короткий опис
+        type: text
+        required: true
+      - name: contentHtml
+        label: Текст матеріалу
+        type: rich-text
+        options:
+          format: html
+      - name: link
+        label: Посилання на документ або сайт
+        type: string
+        pattern: ^https://[^\s]+$
+        description: Вставте повну адресу, яка починається з https://
+      - name: linkLabel
+        label: Текст посилання
+        type: string
+      - name: qaItems
+        label: Запитання для самоперевірки
+        type: object
+        description: Якщо тут є запитання, картка показує їх замість основного тексту.
+        list:
+          min: 0
+          collapsible:
+            collapsed: true
+            summary: "{q}"
+        fields:
+          - name: q
+            label: Запитання
+            type: string
+            required: true
+          - name: a
+            label: Відповідь
+            type: text
+            required: true
+      - name: plainText
+        label: Коротка версія для копіювання
+        type: text
+        description: Залиште поле порожнім, щоб копіювати текст із картки.
+      - name: id
+        component: key
+  question:
+    type: object
+    label: Запитання
+    required: true
+    list:
+      min: 1
+      collapsible:
+        collapsed: true
+        summary: "{q}"
+    fields:
+      - name: q
+        label: Текст запитання
+        type: text
+        required: true
+      - name: options
+        label: Три варіанти відповіді
+        type: string
+        required: true
+        list:
+          min: 3
+          max: 3
+      - name: answer
+        label: Номер правильної відповіді
+        type: number
+        required: true
+        options:
+          min: 1
+          max: 3
+        description: Введіть 1, 2 або 3 відповідно до порядку варіантів.
+      - name: explanation
+        label: Пояснення
+        type: text
+        required: true
+  preset:
+    type: object
+    required: true
+    fields:
+      - name: title
+        label: Назва
+        type: string
+        required: true
+      - name: description
+        label: Опис на картці
+        type: text
+        required: true
+      - name: work
+        label: Час вправи в секундах
+        type: number
+        required: true
+        options:
+          min: 1
+      - name: rest
+        label: Відпочинок у секундах
+        type: number
+        required: true
+        options:
+          min: 1
+      - name: exercises
+        label: Вправи
+        type: object
+        required: true
+        list:
+          min: 1
+          collapsible:
+            collapsed: true
+            summary: "{name}"
+        fields:
+          - name: name
+            label: Вправа
+            type: string
+            required: true
+          - name: tip
+            label: Підказка
+            type: text
+            required: true
+  plan:
+    type: object
+    required: true
+    list:
+      min: 5
+      max: 5
+      collapsible:
+        collapsed: true
+        summary: "{day} · {task}"
+    fields:
+      - name: day
+        label: День тижня
+        type: string
+        required: true
+      - name: task
+        label: Завдання
+        type: string
+        required: true
+      - name: time
+        label: Тривалість
+        type: string
+        required: true
+  thresholds:
+    type: object
+    required: true
+    fields:
+      - name: run100
+        label: Біг на 100 м, с
+        type: number
+        required: true
+        list:
+          min: 3
+          max: 3
+        description: Три пороги в порядку оцінок 5, 4, 3.
+      - name: jump
+        label: Стрибок, см
+        type: number
+        required: true
+        list:
+          min: 3
+          max: 3
+        description: Три пороги в порядку оцінок 5, 4, 3.
+      - name: pushups
+        label: Віджимання, разів
+        type: number
+        required: true
+        list:
+          min: 3
+          max: 3
+        description: Три пороги в порядку оцінок 5, 4, 3.
+      - name: abs
+        label: Піднімання тулуба, разів
+        type: number
+        required: true
+        list:
+          min: 3
+          max: 3
+        description: Три пороги в порядку оцінок 5, 4, 3.
+      - name: flex
+        label: Нахил, см
+        type: number
+        required: true
+        list:
+          min: 3
+          max: 3
+        description: Три пороги в порядку оцінок 5, 4, 3.

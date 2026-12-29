@@ -1,0 +1,30 @@
+<section id="tab-calculators" class="tab-panel space-y-6">
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+    <div>
+      <h2 class="font-heading text-2xl sm:text-3xl font-black text-sportDark">
+        Калькулятори фізичної форми
+      </h2>
+      <p class="text-slate-600 text-sm sm:text-base mt-1">
+        Перевір залікові нормативи, розрахуй індекс Руф'є, пульсові зони та заповни картку самоконтролю.
+      </p>
+    </div>
+
+    <!-- Calculator Subtabs -->
+    <div class="flex flex-wrap gap-2" role="tablist" aria-label="Підрозділи калькуляторів">
+      <button type="button" role="tab" data-calc-tab="norms" onclick="switchCalcSubtab('norms')" class="calc-subtab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-sm font-extrabold bg-sportOrange text-white shadow-md shadow-sportOrange/25 transition-all">
+        <span>Залікові нормативи</span>
+      </button>
+      <button type="button" role="tab" data-calc-tab="ruffier" onclick="switchCalcSubtab('ruffier')" class="calc-subtab-btn px-4 py-2.5 rounded-2xl text-sm font-bold bg-white text-sportDark border border-slate-200 hover:border-sportOrange transition-all">
+        Індекс Руф'є
+      </button>
+      <button type="button" role="tab" data-calc-tab="hr" onclick="switchCalcSubtab('hr')" class="calc-subtab-btn px-4 py-2.5 rounded-2xl text-sm font-bold bg-white text-sportDark border border-slate-200 hover:border-sportOrange transition-all">
+        Пульсові зони
+      </button>
+      <button type="button" role="tab" data-calc-tab="selfcontrol" onclick="switchCalcSubtab('selfcontrol')" class="calc-subtab-btn inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl text-sm font-bold bg-white text-sportDark border border-slate-200 hover:border-sportOrange transition-all">
+        <span>Самоконтроль</span>
+        <span class="px-1.5 py-0.5 rounded-md bg-sportLime text-sportDark text-[9px] font-black uppercase tracking-wider">NEW</span>
+      </button>
+    </div>
+  </div>
+  <!-- Окремі підрозділи завантажуються з папки calculators. -->
+</section>

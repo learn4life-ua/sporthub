@@ -1,0 +1,198 @@
+:root {
+  --sport-dark: #0F172A;
+  --sport-slate: #1E293B;
+  --sport-orange: #FF5722;
+  --sport-lime: #22C55E;
+  --sport-blue: #0EA5E9;
+  --sport-bg: #F8FAFC;
+}
+
+body {
+  font-family: 'Manrope', 'Segoe UI', Arial, sans-serif;
+  background-color: var(--sport-bg);
+  color: var(--sport-dark);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+}
+
+/* Hide scrollbar for horizontal navigation on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Smooth tab panel entrance */
+.tab-panel {
+  display: none;
+  animation: fadeSlideUp 0.28s ease-out forwards;
+}
+.tab-panel.active {
+  display: block;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Circular timer progress ring */
+.timer-ring-circle {
+  transition: stroke-dashoffset 0.35s linear, stroke 0.3s ease;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+
+/* Accessible keyboard focus ring */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 3px solid #FF5722;
+  outline-offset: 2px;
+}
+
+/* Stadium diagonal stripes for athletic header */
+.stadium-header {
+  background-color: #0F172A;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.03) 0px,
+    rgba(255, 255, 255, 0.03) 10px,
+    transparent 10px,
+    transparent 22px
+  );
+}
+
+/* Dynamic athletic hero background */
+.hero-pattern {
+  background-color: #0F172A;
+  background-image:
+    radial-gradient(circle at 88% 18%, rgba(255, 87, 34, 0.36) 0%, transparent 45%),
+    radial-gradient(circle at 12% 88%, rgba(14, 165, 233, 0.28) 0%, transparent 42%),
+    radial-gradient(circle at 52% 100%, rgba(34, 197, 94, 0.18) 0%, transparent 40%),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 8px,
+      transparent 8px,
+      transparent 20px
+    );
+}
+
+/* Electronic stadium scoreboard surface */
+.scoreboard-panel {
+  background: linear-gradient(145deg, #0F172A 0%, #1E293B 100%);
+  box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.45);
+}
+
+/* Clean print mode via dedicated #print-area */
+#print-area {
+  display: none;
+}
+
+@media print {
+  body > *:not(#print-area) {
+    display: none !important;
+  }
+  #print-area {
+    display: block !important;
+    background: #ffffff !important;
+    color: #0F172A !important;
+    padding: 16px !important;
+    font-family: 'Manrope', 'Segoe UI', Arial, sans-serif !important;
+  }
+}
+
+/* Головне меню та локальний перегляд */
+[hidden] { display: none !important; }
+html { scroll-padding-top: 8rem; }
+header nav { min-width: 0; }
+header a { white-space: nowrap; }
+#app, .tab-panel, article, .calc-subpanel { min-width: 0; overflow-wrap: anywhere; }
+#nmk-modal-body :is(ol,ul) { padding-left: 1.4rem; margin-top: .6rem; }
+#nmk-modal-body ol { list-style-type: decimal; }
+#nmk-modal-body ul { list-style-type: disc; }
+#nmk-modal-body :is(p,li) + :is(p,li) { margin-top: .35rem; }
+#nmk-modal-body a { color: #075985; text-decoration: underline; }
+#nmk-modal-body table { width: 100%; border-collapse: collapse; }
+#nmk-modal-body :is(td,th) { padding: .5rem; border: 1px solid #cbd5e1; }
+#nmk-modal-body :is(h1,h2,h3,h4) { font-size: 1.15rem; font-weight: 800; margin-block: .8rem .35rem; }
+#toast { max-width: calc(100% - 2.5rem); }
+.start-panel, .load-error {
+  width: min(31rem, calc(100% - 2rem));
+  margin: clamp(2rem, 12vh, 8rem) auto;
+  padding: clamp(1.5rem, 4vw, 2.25rem);
+  background: white;
+  border: 1px solid #dce3ed;
+  border-radius: 1.5rem;
+  box-shadow: 0 12px 35px #0f172a0c;
+}
+.start-panel h1, .load-error h2 { font-weight: 900; font-size: 1.65rem; }
+.start-panel p, .load-error p { margin-top: .75rem; color: #475569; overflow-wrap: anywhere; }
+.folder-choice { display: inline-block; color: white; font-weight: 700; background: #0f172a; border-radius: .85rem; padding: .8rem 1.2rem; cursor: pointer; margin-top: 1.25rem; }
+.folder-choice:focus-within { outline: 3px solid #ff5722; outline-offset: 3px; }
+@media (min-width: 1024px) and (max-width: 1279px) {
+  header .nav-btn { padding-inline: .55rem; }
+}
+@media (max-width: 639px) {
+  .tab-panel .grid > *, .tab-panel form, #nmk-modal > div { min-width: 0; }
+  .tab-panel input:not([type=checkbox]) { min-width: 0; }
+  #nmk-modal > div { max-height: 90dvh; overflow-y: auto; }
+  .tab-panel .grid-cols-5 { gap: .3rem; }
+  #toast { bottom: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media print {
+  #print-area li { list-style: inherit; }
+  #print-area ul { list-style: disc; padding-left: 1.5rem; }
+  #print-area ol { list-style: decimal; padding-left: 1.5rem; }
+}
+
+#nmk-disciplines-bar button { min-width: 0; }
+#nmk-disciplines-bar button { display: flex; flex-direction: column; justify-content: space-between; }
+#nmk-disciplines-bar button > div { width: 100%; }
+#nmk-disciplines-bar button:hover { border-color: #38bdf8; }
+#nmk-components-grid article .text-sportBlue { color: #03638d; }
+#nmk-components-grid article .text-slate-400 { color: #64748b; }
+#nmk-passport .tracking-wider, #nmk-modal-discipline { color: #7dd3fc; }
+header .group > div:first-child { flex-shrink: 0; }
+@media (min-width: 960px) {
+  header .nav-btn { font-size: .8rem; gap: .3rem; padding-inline: .48rem; }
+  header .nav-btn span.uppercase { display: none; }
+  header nav { gap: .2rem; }
+}
+@media (min-width: 1024px) and (max-width: 1249px) {
+  header > div > div { flex-direction: column !important; align-items: stretch !important; gap: .5rem !important; }
+  header nav { justify-content: space-between; }
+}
+@media (min-width: 1250px) {
+  header .group > div:nth-child(2) { max-width: 10.2rem; }
+  header nav { flex-wrap: wrap; justify-content: flex-end; }
+}
+#nmk-disciplines-bar button > div { align-items: baseline; }
+#nmk-passport .flex-wrap > span:empty { display: none; }
+#nmk-modal-body { overflow-wrap: anywhere; }
+#nmk-modal-body a:focus-visible { outline-offset: 1px; }
+#nmk-modal-body li { margin-block: .4rem; }
+@media (max-width: 639px) {
+  #nmk-disciplines-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+  #nmk-disciplines-bar button { padding: .75rem; }
+  #nmk-disciplines-bar button > div { gap: .25rem; }
+  #nmk-disciplines-bar .font-heading { font-size: .84rem; line-height: 1.25; }
+  #nmk-disciplines-bar p { font-size: .7rem; line-height: 1.3; }
+  #nmk-modal-body { padding: 1rem; }
+}
