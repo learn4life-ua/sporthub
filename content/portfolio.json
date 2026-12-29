@@ -1,0 +1,54 @@
+{
+  "teachers": [
+    {
+      "name": "Павло Мотрій",
+      "role": "Керівник фізичного виховання",
+      "description": "Керівник спортивних секцій коледжу. Майстер спорту України з плавання.",
+      "qualifications": [
+        "Полтавський національний педагогічний університет імені В. Г. Короленка, 2019 - магістр середньої освіти (фізична культура), учитель і викладач фізичної культури.",
+        "Національний університет фізичного виховання і спорту України, 2022 - магістр фізичної культури і спорту за спеціалізацією «Олімпійський спорт та освіта»."
+      ],
+      "links": [
+        {
+          "title": "Профіль на офіційному сайті коледжу",
+          "url": "https://agrokoledg.poltava.ua/tsyklovi-komisiyi/tsyklova-komisiya-zagalnoosvitnih-dystsyplin/vykladachi-tsyklovoyi-komisiyi-zagalnoosvitnih-dystsyplin/"
+        },
+        {
+          "title": "Спорт як стиль життя: професійний обмін досвідом",
+          "url": "https://agrokoledg.poltava.ua/sport-yak-styl-zhyttya-profesijnyj-obmin-dosvidom/"
+        },
+        {
+          "title": "Бажаємо чистої води та швидких секунд!",
+          "url": "https://agrokoledg.poltava.ua/bazhayemo-chystoyi-vody-ta-shvydkyh-sekund/"
+        }
+      ]
+    },
+    {
+      "name": "В’ячеслав Балашов",
+      "role": "Викладач фізичного виховання",
+      "description": "Бере участь в організації спортивних заходів і створенні практичних відеоматеріалів. Перелік професійних кваліфікацій буде доповнено після отримання підтверджених відомостей.",
+      "qualifications": [],
+      "links": [
+        {
+          "title": "Спортивно-масова робота коледжу",
+          "url": "https://agrokoledg.poltava.ua/sportivno-masova-robota/"
+        }
+      ]
+    }
+  ],
+  "sharedActivities": [
+    {
+      "title": "Товариська зустріч з волейболу між дівочими командами",
+      "date": "30.11.2026",
+      "description": "Організація спортивної зустрічі між фаховими коледжами.",
+      "url": "https://agrokoledg.poltava.ua/tovaryska-zustrich-z-volejbolu-mizh-divochymy-komandamy-fahovyh-koledzhiv/"
+    },
+    {
+      "title": "У похід без зайвого: 10 речей, які варто взяти із собою",
+      "date": "27.09.2026",
+      "description": "Спільний відеоматеріал викладачів до Всесвітнього дня туризму.",
+      "url": "https://agrokoledg.poltava.ua/u-pohid-bez-zajvogo-10-rechej-yaki-varto-vzyaty-iz-soboyu/"
+    }
+  ],
+  "additional": "Методичні розробки, матеріали підвищення кваліфікації, підтверджені професійні здобутки й посилання на власні ресурси викладачів додаватимуться після погодження."
+}

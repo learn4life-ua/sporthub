@@ -432,6 +432,84 @@ content:
         type: text
         required: true
 
+  - type: file
+    name: portfolio
+    label: Портфоліо викладачів
+    path: content/portfolio.json
+    operations: false
+    fields:
+      - name: teachers
+        label: Викладачі
+        type: object
+        list:
+          min: 1
+          collapsible:
+            collapsed: true
+            summary: "{name}"
+        fields:
+          - name: name
+            label: Ім'я та прізвище
+            type: string
+            required: true
+          - name: role
+            label: Посада
+            type: string
+            required: true
+          - name: description
+            label: Коротка інформація
+            type: text
+            required: true
+          - name: qualifications
+            label: Освіта та кваліфікації
+            type: text
+            list:
+              min: 0
+          - name: links
+            label: Профіль та публікації
+            type: object
+            list:
+              min: 0
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - name: title
+                label: Назва
+                type: string
+                required: true
+              - name: url
+                label: Посилання HTTPS
+                type: string
+                required: true
+                pattern: ^https://[^\s]+$
+      - name: sharedActivities
+        label: Спільна діяльність
+        type: object
+        list:
+          min: 0
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - name: title
+            label: Назва
+            type: string
+            required: true
+          - name: date
+            label: Дата
+            type: string
+          - name: description
+            label: Опис
+            type: text
+          - name: url
+            label: Посилання HTTPS
+            type: string
+            required: true
+            pattern: ^https://[^\s]+$
+      - name: additional
+        label: Методична скарбничка
+        type: text
+        required: true
 components:
   key:
     type: string

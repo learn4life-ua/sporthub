@@ -2,6 +2,7 @@
 const calcTabs = ['norms', 'ruffier', 'hr', 'selfcontrol'];
 const tabs = {
   home: { data: ['challenges', 'sections'], init: initHome },
+  portfolio: { data: ['portfolio'], init: initPortfolio },
   nmk: {
     data: ['nmk/fizkultura', 'nmk/fizvyh', 'nmk/zakhyst-ukrainy', 'nmk/osnovy-sprotyvu'],
     init: initNMK
@@ -117,4 +118,45 @@ if (location.protocol === 'file:') {
   fonts.href = 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap';
   document.head.append(fonts);
   startSite(readSiteFile);
+}
+
+// Портфоліо редагується у content/portfolio.json через Pages CMS.
+function initPortfolio(data) {
+  const teachers = document.getElementById('portfolio-teachers');
+  const activities = document.getElementById('portfolio-activities');
+  const additional = document.getElementById('portfolio-additional');
+  if (!Array.isArray(data?.teachers) || !data.teachers.length || !Array.isArray(data.sharedActivities) || typeof data.additional !== 'string') {
+    throw new Error('Перевірте content/portfolio.json.');
+  }
+  const safeLink = link => {
+    if (!link || typeof link.title !== 'string' || typeof link.url !== 'string') return '';
+    try {
+      const u = new URL(link.url);
+      if (u.protocol !== 'https:' || u.username || u.password) return '';
+      return `<a href="${escapeText(u.href)}" target="_blank" rel="noopener noreferrer" class="font-bold text-sportDark" style="text-decoration: underline">${escapeText(link.title)} ↗</a>`;
+    } catch (err) { return ''; }
+  };
+  teachers.innerHTML = data.teachers.map(person => {
+    const qualifications = Array.isArray(person.qualifications) ? person.qualifications.filter(x => typeof x === 'string' && x.trim()) : [];
+    const links = Array.isArray(person.links) ? person.links.map(safeLink).filter(Boolean) : [];
+    return `<article class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm space-y-4">
+      <div class="space-y-2">
+        <span class="text-xs font-extrabold text-sportDark bg-sportBlue/15 rounded-lg px-2.5 py-1 inline-block">${escapeText(person.role)}</span>
+        <h3 class="font-heading font-black text-2xl text-sportDark">${escapeText(person.name)}</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">${escapeText(person.description)}</p>
+      </div>
+      ${qualifications.length ? `<div class="pt-3 border-t border-slate-200 space-y-2"><h4 class="font-heading font-extrabold text-sm text-sportDark">Освіта та кваліфікація</h4><ul class="list-disc pl-5 space-y-2 text-sm text-slate-700">${qualifications.map(x=>`<li>${escapeText(x)}</li>`).join('')}</ul></div>` : ''}
+      ${links.length ? `<div class="pt-3 border-t border-slate-200 space-y-2"><h4 class="font-heading font-extrabold text-sm text-sportDark">Профіль та публікації</h4><ul class="space-y-2 text-sm">${links.map(x=>`<li>${x}</li>`).join('')}</ul></div>` : ''}
+    </article>`;
+  }).join('');
+  activities.innerHTML = data.sharedActivities.map(item => {
+    const link = safeLink(item);
+    if (!link) return '';
+    return `<article class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm space-y-2">
+      <p class="text-xs font-bold text-slate-500">${escapeText(item.date)}</p>
+      <h4 class="font-heading text-base font-extrabold">${link}</h4>
+      <p class="text-sm text-slate-600">${escapeText(item.description)}</p>
+    </article>`;
+  }).join('');
+  additional.textContent = data.additional;
 }
