@@ -182,7 +182,7 @@ function updateTimerUI() {
     badgeEl.className = 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold uppercase tracking-wider bg-sportBlue text-white';
     ringEl.setAttribute('stroke', '#0EA5E9');
     nameEl.textContent = 'Чудова робота!';
-    tipEl.textContent = 'Комплекс завершено. Випий трохи води та відчуй прилив енергії.';
+    tipEl.textContent = 'Комплекс завершено. Відпочинь і, за потреби, попий води.';
   } else {
     badgeEl.textContent = 'Готовий до старту';
     badgeEl.className = 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold uppercase tracking-wider bg-sportOrange/20 text-sportOrange border border-sportOrange/40';

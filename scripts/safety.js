@@ -1,6 +1,6 @@
 let safetyLocations, firstAidProtocols, safetyQuestions;
-const SAFETY_CHECK_KEY = 'sporthub_safety_checks_v1';
-const SAFETY_CERT_KEY = 'sporthub_safety_cert_v1';
+const SAFETY_CHECK_KEY = 'sporthub_safety_checks_v2';
+// Результати самоперевірки не записуються до сховища браузера.
 let activeSafetyLocId = 'gym';
 let safetyCheckedMap = {}; // { "gym_0": true, ... }
 let safetyQIdx = 0;
@@ -14,16 +14,14 @@ function initSafety(rules, firstAid, test) {
   firstAidProtocols = firstAid.protocols;
   safetyQuestions = test.questions;
   safetyCheckedMap = storageGet(SAFETY_CHECK_KEY, {});
-  savedSafetyCert = storageGet(SAFETY_CERT_KEY, null);
+  // Не відновлюємо попередню картку з персональними даними й застарілим статусом.
+  try { localStorage.removeItem('sporthub_safety_cert_v1'); } catch (e) {}
+  savedSafetyCert = null;
   renderSafetyLocations();
   renderSafetyRules();
   renderFirstAidCards();
 
-  if (savedSafetyCert) {
-    showSavedSafetyCertificate(savedSafetyCert);
-  } else {
-    renderSafetyQuestion();
-  }
+  renderSafetyQuestion();
 }
 
 function renderSafetyLocations() {
@@ -217,8 +215,8 @@ function finishSafetyTest() {
     ? `Тест успішно складено! (${safetyQScore} з ${safetyQuestions.length})`
     : `Потрібно повторити правила (${safetyQScore} з ${safetyQuestions.length})`;
   desc.textContent = passed
-    ? 'Тепер ти можеш сформувати електронний лист-підтвердження проходження інструктажу.'
-    : 'Для отримання підтвердження потрібно щонайменше 4 правильні відповіді з 5.';
+    ? 'За бажанням сформуй довідковий лист самоперевірки (не офіційний інструктаж).'
+    : 'Ще раз ознайомся з правилами та спробуй повторити тест. Лист доступний за 4 правильних відповідей із 5.';
 
   document.getElementById('safety-cert-form').classList.toggle('hidden', !passed);
   document.getElementById('safety-cert-card').classList.add('hidden');
@@ -229,17 +227,16 @@ function generateSafetyCertificate(event) {
   event.preventDefault();
   const name = document.getElementById('safety-student-name').value.trim();
   const group = document.getElementById('safety-student-group').value.trim();
-  if (!name || !group) return;
+  if (safetyQScore < 4) return;
 
   savedSafetyCert = {
-    name,
-    group,
+    name: name || 'Не зазначено',
+    group: group || 'Не зазначено',
     score: `${safetyQScore} / ${safetyQuestions.length}`,
     date: new Date().toLocaleDateString('uk-UA')
   };
-  storageSet(SAFETY_CERT_KEY, savedSafetyCert);
   showSavedSafetyCertificate(savedSafetyCert);
-  showToast('Лист-підтвердження сформовано!');
+  showToast('Лист самоперевірки сформовано!');
 }
 
 function showSavedSafetyCertificate(cert) {
@@ -258,8 +255,13 @@ function showSavedSafetyCertificate(cert) {
 }
 
 function restartSafetyTest() {
+  savedSafetyCert = null;
   safetyQIdx = 0;
   safetyQScore = 0;
+  document.getElementById('safety-student-name').value = '';
+  document.getElementById('safety-student-group').value = '';
+  document.getElementById('safety-cert-status-badge').classList.add('hidden');
+  document.getElementById('safety-cert-card').classList.add('hidden');
   document.getElementById('safety-result-banner').classList.remove('hidden');
   renderSafetyQuestion();
 }
@@ -269,13 +271,13 @@ function printSafetyCertificate() {
   const html = `
     <div style="border:2px solid #0F172A;border-radius:16px;padding:24px;max-width:680px;margin:0 auto;">
       <p style="font-size:12px;text-transform:uppercase;color:#22C55E;font-weight:800;margin:0 0 6px 0;">СпортХаб - Фізичне виховання коледжу</p>
-      <h1 style="font-size:22px;font-weight:900;margin:0 0 16px 0;color:#0F172A;">ЛИСТ-ПІДТВЕРДЖЕННЯ ПРОХОДЖЕННЯ ІНСТРУКТАЖУ З ТЕХНІКИ БЕЗПЕКИ</h1>
-      <p style="font-size:14px;line-height:1.6;">Підтверджується, що студент(ка) <strong>${escapeText(savedSafetyCert.name)}</strong> (навчальна група <strong>${escapeText(savedSafetyCert.group)}</strong>) ознайомився(лася) з правилами техніки безпеки та алгоритмами першої домедичної допомоги й успішно склав(ла) експрес-тест.</p>
+      <h1 style="font-size:22px;font-weight:900;margin:0 0 16px 0;color:#0F172A;">ЛИСТ САМОПЕРЕВІРКИ ЗНАНЬ З БЕЗПЕКИ</h1>
+      <p style="font-size:14px;line-height:1.6;">Учасник: <strong>${escapeText(savedSafetyCert.name)}</strong> (група: <strong>${escapeText(savedSafetyCert.group)}</strong>). Результат навчального тесту із загальних правил безпеки та домедичної допомоги.</p>
       <table style="width:100%;border-collapse:collapse;margin-top:16px;font-size:14px;">
         <tr><td style="padding:8px;border:1px solid #CBD5E1;"><strong>Результат тесту:</strong></td><td style="padding:8px;border:1px solid #CBD5E1;">${escapeText(savedSafetyCert.score)}</td></tr>
-        <tr><td style="padding:8px;border:1px solid #CBD5E1;"><strong>Дата проходження:</strong></td><td style="padding:8px;border:1px solid #CBD5E1;">${escapeText(savedSafetyCert.date)}</td></tr>
+        <tr><td style="padding:8px;border:1px solid #CBD5E1;"><strong>Дата самоперевірки:</strong></td><td style="padding:8px;border:1px solid #CBD5E1;">${escapeText(savedSafetyCert.date)}</td></tr>
       </table>
-      <p style="font-size:12px;color:#64748B;margin-top:20px;">Документ сформовано в інтерактивному просторі «СпортХаб».</p>
+      <p style="font-size:12px;color:#64748B;margin-top:20px;">Лист створено в інтерактивному просторі «СпортХаб» для особистої самоперевірки. Він не підтверджує проходження офіційного інструктажу, професійну підготовку або допуск до фізичних занять.</p>
     </div>
   `;
   printCleanDocument(html);

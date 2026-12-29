@@ -14,7 +14,7 @@ function renderQuizQuestion() {
   quizAnswered = false;
   document.getElementById('quiz-active').classList.remove('hidden');
   document.getElementById('quiz-result').classList.add('hidden');
-  document.getElementById('quiz-progress-text').textContent = `Питання ${quizIdx + 1} з ${quizQuestions.length}`;
+  document.getElementById('quiz-progress-text').textContent = `Запитання ${quizIdx + 1} з ${quizQuestions.length}`;
   document.getElementById('quiz-score-live').textContent = `Бали: ${quizScore}`;
   document.getElementById('quiz-progress-bar').style.width = `${((quizIdx + 1) / quizQuestions.length) * 100}%`;
   document.getElementById('quiz-question').textContent = item.q;
@@ -61,7 +61,7 @@ function selectQuizOption(selectedIdx) {
   fbText.textContent = item.explanation;
 
   const nextBtn = document.getElementById('quiz-next-btn');
-  nextBtn.textContent = quizIdx === quizQuestions.length - 1 ? 'Показати результат' : 'Наступне питання';
+  nextBtn.textContent = quizIdx === quizQuestions.length - 1 ? 'Показати результат' : 'Наступне запитання';
   nextBtn.classList.remove('hidden');
 }
 

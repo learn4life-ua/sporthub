@@ -2,18 +2,18 @@
   <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
     <div>
       <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sportLime/20 text-sportDark text-xs font-extrabold uppercase tracking-wider mb-2">
-        Обов'язково перед заняттями
+        Навчальні матеріали
       </span>
       <h2 class="font-heading text-2xl sm:text-3xl font-black text-sportDark">
-        Техніка безпеки та перша допомога
+        Безпека та домедична допомога
       </h2>
       <p class="text-slate-600 text-sm sm:text-base mt-1">
-        Ознайомся з правилами на локаціях, вивчи алгоритми першої домедичної допомоги та пройди експрес-тест.
+        Ознайомся із загальними правилами безпеки, алгоритмами домедичної допомоги та перевір знання. Матеріали не замінюють офіційного інструктажу коледжу або практичного навчання з домедичної допомоги.
       </p>
     </div>
 
     <span id="safety-cert-status-badge" class="hidden self-start md:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-sportLime text-sportDark font-heading font-black text-xs sm:text-sm shadow-sm">
-      <span>✓ Інструктаж пройдено</span>
+      <span>✓ Самоперевірку завершено</span>
     </span>
   </div>
 
@@ -21,8 +21,8 @@
   <div class="bg-white rounded-3xl p-6 shadow-md border border-slate-200/80 space-y-5">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <div>
-        <h3 class="font-heading font-extrabold text-xl text-sportDark">1. Інструктаж за локаціями</h3>
-        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Позначай правила, з якими ознайомився — прогрес зберігається автоматично.</p>
+        <h3 class="font-heading font-extrabold text-xl text-sportDark">1. Правила за місцем занять</h3>
+        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Позначай правила, з якими ознайомився. Позначки зберігаються лише у цьому браузері; їх можна скинути.</p>
       </div>
       <button type="button" onclick="resetSafetyChecklist()" class="self-start sm:self-auto px-3.5 py-2 rounded-xl bg-sportBg hover:bg-slate-200 text-xs font-bold text-slate-600 transition-all">
         Скинути позначки
@@ -31,7 +31,7 @@
 
     <div class="space-y-2">
       <div class="flex items-center justify-between text-xs sm:text-sm font-bold">
-        <span class="text-sportDark">Загальний прогрес інструктажу</span>
+        <span class="text-sportDark">Прогрес ознайомлення</span>
         <span id="safety-progress-text" class="text-sportLime font-extrabold">0% ознайомлено (0/20)</span>
       </div>
       <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
@@ -48,6 +48,10 @@
     </div>
   </div>
 
+  <div class="bg-sportBg rounded-2xl border border-slate-200 px-5 py-4 text-sm text-slate-700">
+    <strong>Під час повітряної тривоги:</strong> припини вправи, дотримуйся вказівок викладача та перейди до укриття. Вдома припини онлайн-заняття й прямуй до безпечного місця; відновлюй активність після відбою та дозволу відповідальної особи.
+  </div>
+
   <!-- Emergency 103 Reminder Banner -->
   <div class="bg-sportRed/10 border-2 border-sportRed/40 rounded-3xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
     <div class="flex items-start gap-3.5">
@@ -55,9 +59,9 @@
         103
       </div>
       <div>
-        <h3 class="font-heading font-extrabold text-base sm:text-lg text-sportDark">Екстрена медична допомога — 103 / 112</h3>
+        <h3 class="font-heading font-extrabold text-base sm:text-lg text-sportDark">Екстрена медична допомога: 103 / 112</h3>
         <p class="text-xs sm:text-sm text-slate-700 mt-0.5 leading-relaxed">
-          При втраті свідомості, підозрі на перелом, травмі голови або різкому болю в грудях <strong>негайно</strong> зупини заняття, поклич викладача та виклич швидку.
+          При втраті свідомості, підозрі на тепловий удар, перелом, тяжку травму голови, раптовому болю в грудях або порушенні дихання <strong>негайно</strong> зупини заняття, поклич викладача та набери 103 або 112. Виконуй вказівки диспетчера.
         </p>
       </div>
     </div>
@@ -66,12 +70,24 @@
   <!-- Block 2: First Aid Protocols -->
   <div class="space-y-4">
     <div>
-      <h3 class="font-heading font-extrabold text-xl sm:text-2xl text-sportDark">2. Алгоритми першої домедичної допомоги</h3>
+      <h3 class="font-heading font-extrabold text-xl sm:text-2xl text-sportDark">2. Алгоритми домедичної допомоги</h3>
       <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Натисни на картку, щоб відкрити покрокові дії та заборони.</p>
     </div>
     <div id="first-aid-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
 
     </div>
+  </div>
+
+  <div class="bg-white rounded-2xl border border-slate-200 px-5 py-4 space-y-2 text-sm text-slate-700">
+    <h3 class="font-heading font-extrabold text-base text-sportDark">Перевірені джерела</h3>
+    <ul class="list-disc pl-5 space-y-1">
+      <li><a class="text-sportBlue underline" href="https://moz.gov.ua/uploads/8/40955-dn_441_09032022_dod1.pdf" target="_blank" rel="noopener noreferrer">МОЗ України: порядок допомоги дорослим при раптовій зупинці кровообігу (наказ № 441)</a></li>
+      <li><a class="text-sportBlue underline" href="https://moz.gov.ua/uk/zahlinulisja-vodoju-vdarilo-bliskavkoju-vtratili-svidomist-osnovni-mifi-pro-domedichnu-dopomogu" target="_blank" rel="noopener noreferrer">МОЗ: втрата свідомості та типові помилки</a></li>
+      <li><a class="text-sportBlue underline" href="https://moz.gov.ua/uk/travmuvannja-vidi-persha-dopomoga-ta-poradi" target="_blank" rel="noopener noreferrer">МОЗ: травми та домедична допомога</a></li>
+      <li><a class="text-sportBlue underline" href="https://moz.gov.ua/uk/scho-robiti-pri-teplovih-travmah" target="_blank" rel="noopener noreferrer">МОЗ: теплові травми</a></li>
+      <li><a class="text-sportBlue underline" href="https://guidelines.moz.gov.ua/documents/3639#page=5" target="_blank" rel="noopener noreferrer">Клінічна настанова МОЗ: носова кровотеча, поради пацієнтам</a></li>
+      <li><a class="text-sportBlue underline" href="https://mon.gov.ua/news/bezpechne-osvitne-seredovishche-yak-diyati-vchitelyam-pid-chas-zanyat-pri-ogoloshenni-signalu-povitryana-trivoga" target="_blank" rel="noopener noreferrer">МОН: дії у разі повітряної тривоги під час занять</a></li>
+    </ul>
   </div>
 
   <!-- Block 3: Express Safety Test & Certificate -->
@@ -80,7 +96,8 @@
       <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-sportOrange/15 text-sportOrange mb-2">
         3. Експрес-перевірка (5 запитань)
       </span>
-      <h3 class="font-heading font-extrabold text-xl sm:text-2xl text-sportDark">Підтвердження проходження інструктажу</h3>
+      <h3 class="font-heading font-extrabold text-xl sm:text-2xl text-sportDark">Самоперевірка знань</h3>
+      <p class="text-sm text-slate-600 mt-1">Відповіді й результати не зберігаються та не передаються. За бажанням можна сформувати довідковий лист для себе; він не є документом про проходження інструктажу чи допуском до занять.</p>
     </div>
 
     <!-- Active Test State -->
@@ -119,35 +136,36 @@
 
       <!-- Certificate Generation Form (if passed) -->
       <form id="safety-cert-form" onsubmit="generateSafetyCertificate(event)" class="hidden bg-sportBg rounded-2xl p-5 border border-slate-200 space-y-4">
-        <h4 class="font-heading font-extrabold text-base text-sportDark">Сформувати лист-підтвердження</h4>
+        <h4 class="font-heading font-extrabold text-base text-sportDark">Сформувати лист самоперевірки</h4>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label for="safety-student-name" class="block text-xs font-bold text-sportDark mb-1">ПІБ студента</label>
-            <input id="safety-student-name" type="text" required placeholder="Наприклад: Коваленко Максим" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sportDark font-semibold text-sm focus:border-sportOrange outline-none" />
+            <label for="safety-student-name" class="block text-xs font-bold text-sportDark mb-1">Ім’я або псевдонім (необов’язково)</label>
+            <input id="safety-student-name" type="text" placeholder="За бажанням" maxlength="100" autocomplete="off" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sportDark font-semibold text-sm focus:border-sportOrange outline-none" />
           </div>
           <div>
-            <label for="safety-student-group" class="block text-xs font-bold text-sportDark mb-1">Навчальна група</label>
-            <input id="safety-student-group" type="text" required placeholder="Наприклад: КН-21" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sportDark font-semibold text-sm focus:border-sportOrange outline-none" />
+            <label for="safety-student-group" class="block text-xs font-bold text-sportDark mb-1">Група (необов’язково)</label>
+            <input id="safety-student-group" type="text" placeholder="За бажанням" maxlength="40" autocomplete="off" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sportDark font-semibold text-sm focus:border-sportOrange outline-none" />
           </div>
         </div>
         <button type="submit" class="w-full py-3 px-5 rounded-2xl bg-sportLime hover:bg-sportLimeBright text-sportDark font-extrabold text-sm shadow-md transition-all active:scale-95">
-          Сформувати підтвердження
+          Сформувати лист
         </button>
       </form>
 
       <!-- Generated Certificate Card -->
       <div id="safety-cert-card" class="hidden stadium-header text-white rounded-3xl p-6 border-2 border-sportLime space-y-4">
         <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-extrabold uppercase tracking-wider text-sportLimeBright">Електронне підтвердження</span>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-sportLimeBright">Результат самоперевірки</span>
           <span class="px-2.5 py-1 rounded-lg bg-sportLime text-sportDark text-xs font-black">Пройдено</span>
         </div>
-        <h4 class="font-heading font-black text-xl text-white">Лист-підтвердження інструктажу з ТБ</h4>
+        <h4 class="font-heading font-black text-xl text-white">Лист самоперевірки з безпеки</h4>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm bg-white/10 rounded-2xl p-4 border border-white/15">
           <div><span class="text-slate-400 text-xs block">Студент:</span><strong id="cert-name" class="text-white"></strong></div>
           <div><span class="text-slate-400 text-xs block">Група:</span><strong id="cert-group" class="text-white"></strong></div>
           <div><span class="text-slate-400 text-xs block">Результат тесту:</span><strong id="cert-score" class="text-sportLimeBright"></strong></div>
-          <div><span class="text-slate-400 text-xs block">Дата проходження:</span><strong id="cert-date" class="text-white"></strong></div>
+          <div><span class="text-slate-400 text-xs block">Дата самоперевірки:</span><strong id="cert-date" class="text-white"></strong></div>
         </div>
+        <p class="text-xs text-slate-300">Не підтверджує проходження офіційного інструктажу та не надає дозволу на заняття.</p>
         <div class="flex flex-wrap gap-2.5 pt-1">
           <button type="button" onclick="printSafetyCertificate()" class="px-5 py-2.5 rounded-xl bg-sportBlue hover:bg-sportBlueDeep text-white font-bold text-xs sm:text-sm transition-all active:scale-95">
             Друкувати / Зберегти PDF

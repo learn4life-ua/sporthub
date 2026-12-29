@@ -6,7 +6,7 @@ const tipCategories = [
   { id: 'recovery', label: 'Відновлення' },
   { id: 'posture', label: 'Постава' },
   { id: 'motivation', label: 'Мотивація' },
-  { id: 'smg', label: 'СМГ / Бережний режим' }
+  { id: 'smg', label: 'Адаптована активність' }
 ];
 let lastTipOfDayIdx = 0;
 const TIPS_FAV_KEY = 'sporthub_tips_fav_v1';
@@ -120,7 +120,7 @@ function renderTipsGrid() {
         </div>
         <div>
           <button type="button" onclick="toggleTipChecklist('${tip.id}')" class="w-full py-2.5 px-4 rounded-xl bg-sportBg hover:bg-sportDark hover:text-white text-sportDark font-bold text-xs sm:text-sm flex items-center justify-between transition-all">
-            <span>Покроковий чек-лист</span>
+            <span>Покроковий чеклист</span>
             <svg id="tip-arrow-${tip.id}" class="w-4 h-4 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </button>
           <ul id="tip-steps-${tip.id}" class="hidden mt-3 pt-3 border-t border-slate-100 space-y-2 text-xs sm:text-sm text-slate-700">
