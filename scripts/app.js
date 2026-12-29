@@ -88,7 +88,7 @@ async function startSite(read) {
 }
 
 async function readSiteFile(path) {
-  const response = await fetch('./' + path);
+  const response = await fetch('./' + path + '?v=20261229-4');
   if (!response.ok) throw new Error('Не вдалося відкрити ' + path);
   return response.text();
 }
