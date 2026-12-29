@@ -12,6 +12,7 @@ const tabs = {
   calculators: { data: ['norms'], init: initCalculators },
   tips: { data: ['daily-tips', 'tips'], init: initTips },
   tracker: { data: ['week'], init: initTracker },
+  arbiter: { data: ['arbiter'], init: initArbiter },
   quiz: { data: ['quiz'], init: initQuiz }
 };
 
@@ -90,7 +91,7 @@ async function startSite(read) {
 }
 
 async function readSiteFile(path) {
-  const version = path === 'content/sport-news.json' ? '?v=20261229-6' : '?v=20261229-5';
+  const version = path === 'content/sport-news.json' ? '?v=20261229-6' : '?v=20261229-7';
   // Добірка оновлюється незалежно від основного коду. Перевіряємо статичний JSON на GitHub, не WordPress.
   const response = await fetch('./' + path + version, path === 'content/sport-news.json' ? { cache: 'no-cache' } : undefined);
   if (!response.ok) throw new Error('Не вдалося відкрити ' + path);
