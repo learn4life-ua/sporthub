@@ -1,218 +1,66 @@
 <div id="calc-panel-selfcontrol" class="calc-subpanel hidden space-y-6">
+  <div class="bg-sportDark text-white rounded-2xl p-4 space-y-2 border border-slate-800">
+    <p class="text-sm font-bold">Самоспостереження, а не медична діагностика</p>
+    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Показники в навчальних прикладах умовні. Не виконуй ортостатичну пробу або затримку дихання для отримання результату на сайті. Реальні функціональні проби проводять тільки за настановою та під наглядом фахівця. Лише медичний фахівець визначає обмеження щодо фізичного навантаження; викладач враховує їх під час занять. Якщо з'явився біль, запаморочення, незвична задишка чи інше погіршення самопочуття, припини вправу та звернися по допомогу; у невідкладному випадку телефонуй 103 або 112.</p>
+    <p class="text-xs text-slate-300"><a class="underline" href="https://moz.gov.ua/uk/koli-varto-telefonuvati-na-nomer-103-" target="_blank" rel="noopener noreferrer">МОЗ: коли телефонувати 103</a> · <a class="underline" href="https://www.who.int/europe/news-room/fact-sheets/item/physical-activity/" target="_blank" rel="noopener noreferrer">ВООЗ: фізична активність відповідно до віку й можливостей</a></p>
+  </div>
   <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
-
-    <!-- БЛОК 1: ОРТОСТАТИЧНА ПРОБА -->
     <div class="bg-white rounded-3xl p-6 shadow-md border border-slate-200/80 space-y-5">
       <div class="flex items-center justify-between gap-2">
-        <div>
-          <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-sportBlue/15 text-sportBlue mb-1.5">Блок 1</span>
-          <h3 class="font-heading font-extrabold text-xl text-sportDark">Ортостатична проба</h3>
-        </div>
-        <button type="button" onclick="fillOrthoExample()" class="px-3 py-1.5 rounded-xl bg-sportBg hover:bg-slate-200 text-xs font-bold text-sportDark transition-all">
-          Заповнити приклад
-        </button>
+        <div><span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-sportBlue/15 text-sportBlue mb-1.5">Блок 1</span><h3 class="font-heading font-extrabold text-xl text-sportDark">Ортостатична проба: приклад</h3></div>
+        <button type="button" onclick="fillOrthoExample()" class="px-3 py-1.5 rounded-xl bg-sportBg hover:bg-slate-200 text-xs font-bold text-sportDark transition-all">Заповнити приклад</button>
       </div>
-      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-        <strong>Методика:</strong> полежи спокійно 5 хв і підрахуй пульс за 1 хв (ЧСС1). Потім спокійно встань і через 1 хв виміряй пульс стоячи (ЧСС2).
-      </p>
-
-      <form onsubmit="calculateOrtho(event)" class="space-y-4">
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">На умовних значеннях ЧСС, отриманих у двох положеннях тіла, навчимося обчислювати різницю. Не проводь пробу самостійно і не вводь персональні медичні дані.</p>
+      <form autocomplete="off" onsubmit="calculateOrtho(event)" class="space-y-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label for="ortho-p1" class="block text-xs font-bold text-sportDark mb-1">ЧСС1 лежачи (уд/хв)</label>
-            <input id="ortho-p1" type="number" min="40" max="130" placeholder="Наприклад: 64" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sportDark font-bold focus:border-sportOrange outline-none" />
-          </div>
-          <div>
-            <label for="ortho-p2" class="block text-xs font-bold text-sportDark mb-1">ЧСС2 стоячи (уд/хв)</label>
-            <input id="ortho-p2" type="number" min="45" max="160" placeholder="Наприклад: 76" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sportDark font-bold focus:border-sportOrange outline-none" />
-          </div>
+          <div><label for="ortho-p1" class="block text-xs font-bold text-sportDark mb-1">ЧСС1 лежачи (уд/хв)</label><input id="ortho-p1" type="number" min="1" max="300" step="1" placeholder="Приклад: 64" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sportDark font-bold focus:border-sportOrange outline-none" /></div>
+          <div><label for="ortho-p2" class="block text-xs font-bold text-sportDark mb-1">ЧСС2 стоячи (уд/хв)</label><input id="ortho-p2" type="number" min="1" max="300" step="1" placeholder="Приклад: 75" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sportDark font-bold focus:border-sportOrange outline-none" /></div>
         </div>
-        <button type="submit" class="w-full py-2.5 px-5 rounded-2xl bg-sportOrange hover:bg-sportOrangeHover text-white font-extrabold text-sm shadow-md shadow-sportOrange/20 transition-all active:scale-95">
-          Розрахувати ортостатичну пробу
-        </button>
+        <button type="submit" class="w-full py-2.5 px-5 rounded-2xl bg-sportOrange hover:bg-sportOrangeHover text-white font-extrabold text-sm shadow-md shadow-sportOrange/20 transition-all active:scale-95">Обчислити різницю</button>
       </form>
-
-      <div id="ortho-result" class="hidden bg-sportBg rounded-2xl p-4 border border-slate-200 space-y-2.5">
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-xs sm:text-sm font-bold text-slate-600">Різниця (ЧСС2 - ЧСС1):</span>
-          <span id="ortho-diff" class="font-heading font-black text-xl text-sportDark">0 уд/хв</span>
-        </div>
-        <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
-          <div id="ortho-bar" class="h-full rounded-full transition-all duration-500 bg-sportLime" style="width: 100%;"></div>
-        </div>
-        <div class="flex items-center justify-between text-xs font-bold">
-          <span id="ortho-level" class="px-2.5 py-1 rounded-lg bg-sportLime/15 text-sportLime">Відмінна реакція</span>
-          <span class="text-slate-400">Норма: 0-18 уд/хв</span>
-        </div>
-        <p id="ortho-advice" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
-      </div>
+      <div id="ortho-result" class="hidden bg-sportBg rounded-2xl p-4 border border-slate-200 space-y-2.5" aria-live="polite"><div class="flex items-center justify-between gap-2"><span class="text-xs sm:text-sm font-bold text-slate-600">ЧСС2 − ЧСС1:</span><span id="ortho-diff" class="font-heading font-black text-xl text-sportDark">—</span></div><p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Навчальне обчислення, без оцінки стану здоров'я.</p></div>
     </div>
-
-    <!-- БЛОК 2: ПРОБА ШТАНГЕ + МІНІ-СЕКУНДОМІР -->
     <div class="bg-white rounded-3xl p-6 shadow-md border border-slate-200/80 space-y-5">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <div>
-          <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-sportLime/15 text-sportLime mb-1.5">Блок 2</span>
-          <h3 class="font-heading font-extrabold text-xl text-sportDark">Проба Штанге (затримка дихання)</h3>
-        </div>
-        <!-- Gender Switcher -->
-        <div class="grid grid-cols-2 gap-1 bg-sportBg p-1 rounded-xl border border-slate-200 self-start sm:self-auto">
-          <button type="button" id="stange-gender-male" onclick="setStangeGender('male')" class="py-1.5 px-3 rounded-lg text-xs font-extrabold bg-sportDark text-white shadow-sm transition-all">Юнаки</button>
-          <button type="button" id="stange-gender-female" onclick="setStangeGender('female')" class="py-1.5 px-3 rounded-lg text-xs font-bold text-slate-600 hover:text-sportDark transition-all">Дівчата</button>
-        </div>
-      </div>
-
-      <div class="text-xs sm:text-sm text-slate-600 leading-relaxed space-y-1.5">
-        <p><strong>Методика:</strong> сидячи зроби 2-3 спокійних вдихи, потім глибокий вдих (80-90% максимуму) і затримай дихання, натиснувши «Старт».</p>
-        <p class="text-sportRed font-bold text-xs">Застереження безпеки: не доводь затримку дихання до запаморочення або дискомфорту - зупиняй секундомір при першому вираженому бажанні вдихнути.</p>
-      </div>
-
-      <!-- Interactive Mini-Stopwatch -->
-      <div class="scoreboard-panel text-white rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4 border border-slate-700/80">
-        <div class="text-center sm:text-left">
-          <div class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Міні-секундомір</div>
-          <div id="stange-timer-display" class="font-heading font-black text-3xl sm:text-4xl text-sportLimeBright tracking-tight">0.0 с</div>
-        </div>
-        <div class="flex flex-wrap items-center justify-center gap-2">
-          <button type="button" id="stange-btn-start" onclick="startStangeTimer()" class="px-4 py-2 rounded-xl bg-sportOrange hover:bg-sportOrangeHover text-white font-extrabold text-xs sm:text-sm transition-all active:scale-95">Старт</button>
-          <button type="button" id="stange-btn-stop" onclick="stopStangeTimer()" class="hidden px-4 py-2 rounded-xl bg-sportRed hover:bg-red-600 text-white font-extrabold text-xs sm:text-sm transition-all active:scale-95">Стоп</button>
-          <button type="button" onclick="resetStangeTimer()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm border border-white/15 transition-all active:scale-95">Скинути</button>
-        </div>
-      </div>
-
-      <form onsubmit="calculateStange(event)" class="flex flex-col sm:flex-row gap-3 items-end">
-        <div class="w-full sm:flex-1">
-          <label for="stange-sec" class="block text-xs font-bold text-sportDark mb-1">Час затримки дихання (сек)</label>
-          <input id="stange-sec" type="number" step="0.1" min="5" max="180" placeholder="Наприклад: 48.5" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sportDark font-bold focus:border-sportOrange outline-none" />
-        </div>
-        <button type="submit" class="w-full sm:w-auto py-2.5 px-5 rounded-xl bg-sportDark hover:bg-sportSlate text-white font-extrabold text-sm shadow-md transition-all active:scale-95">
-          Оцінити
-        </button>
+      <div class="flex items-center justify-between gap-2"><div><span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-sportLime/15 text-sportLime mb-1.5">Блок 2</span><h3 class="font-heading font-extrabold text-xl text-sportDark">Проба Штанге: приклад</h3></div>
+      <button type="button" onclick="fillStangeExample()" class="px-3 py-1.5 rounded-xl bg-sportBg hover:bg-slate-200 text-xs font-bold text-sportDark transition-all">Заповнити приклад</button></div>
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Проба пов'язана із затримкою дихання. Тут лише опрацьовуємо умовну тривалість у секундах, не порівнюємо її з нормою і не виконуємо затримку дихання.</p>
+      <form autocomplete="off" onsubmit="calculateStange(event)" class="space-y-4">
+        <div><label for="stange-sec" class="block text-xs font-bold text-sportDark mb-1">Умовна тривалість (с)</label><input id="stange-sec" type="number" step="0.1" min="0.1" max="300" placeholder="Приклад: 48,5" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sportDark font-bold focus:border-sportOrange outline-none" /></div>
+        <button type="submit" class="w-full py-2.5 px-5 rounded-2xl bg-sportOrange hover:bg-sportOrangeHover text-white font-extrabold text-sm shadow-md shadow-sportOrange/20 transition-all active:scale-95">Опрацювати приклад</button>
       </form>
-
-      <div id="stange-result" class="hidden bg-sportBg rounded-2xl p-4 border border-slate-200 space-y-2.5">
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-xs sm:text-sm font-bold text-slate-600">Результат проби:</span>
-          <span id="stange-val-text" class="font-heading font-black text-xl text-sportDark">0.0 с</span>
-        </div>
-        <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
-          <div id="stange-bar" class="h-full rounded-full transition-all duration-500 bg-sportBlue" style="width: 65%;"></div>
-        </div>
-        <div class="flex items-center justify-between text-xs font-bold">
-          <span id="stange-level" class="px-2.5 py-1 rounded-lg bg-sportBlue/15 text-sportBlue">Середній рівень</span>
-          <span id="stange-norm-hint" class="text-slate-400">Юнаки: ≥55 с високий</span>
-        </div>
-        <p id="stange-advice" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
-      </div>
+      <div id="stange-result" class="hidden bg-sportBg rounded-2xl p-4 border border-slate-200 space-y-2.5" aria-live="polite"><div class="flex items-center justify-between gap-2"><span class="text-xs sm:text-sm font-bold text-slate-600">Запис у хвилинах і секундах:</span><span id="stange-val-text" class="font-heading font-black text-xl text-sportDark">—</span></div><p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Навчальне обчислення, без оцінки стану здоров'я.</p></div>
     </div>
   </div>
-
-  <!-- БЛОК 3: СУБ'ЄКТИВНИЙ САМОКОНТРОЛЬ -->
   <div class="bg-white rounded-3xl p-6 shadow-md border border-slate-200/80 space-y-5">
-    <div>
-      <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-sportOrange/15 text-sportOrange mb-1.5">Блок 3</span>
-      <h3 class="font-heading font-extrabold text-xl text-sportDark">Суб'єктивний самоконтроль</h3>
-      <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Оціни свій стан за 5-бальною шкалою (1 - дуже погано, 5 - відмінно).</p>
-    </div>
-
+    <div><span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-sportOrange/15 text-sportOrange mb-1.5">Блок 3</span><h3 class="font-heading font-extrabold text-xl text-sportDark">Суб'єктивне самоспостереження</h3><p class="text-xs sm:text-sm text-slate-600 leading-relaxed mt-1">За бажанням познач свої враження від 1 (дуже низько) до 5 (дуже високо) або залиш поля порожніми. Це не тест здоров'я; значення не об'єднуються у бал чи висновок.</p></div>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-      <div class="p-4 rounded-2xl bg-sportBg border border-slate-200 space-y-2.5">
-        <div class="flex items-center justify-between">
-          <span class="font-heading font-extrabold text-sm text-sportDark">Якість сну</span>
-          <span id="sc-val-sleep" class="text-xs font-black text-sportOrange">4 / 5</span>
-        </div>
-        <div id="sc-rate-sleep" class="grid grid-cols-5 gap-1.5"></div>
-      </div>
-
-      <div class="p-4 rounded-2xl bg-sportBg border border-slate-200 space-y-2.5">
-        <div class="flex items-center justify-between">
-          <span class="font-heading font-extrabold text-sm text-sportDark">Самопочуття</span>
-          <span id="sc-val-wellbeing" class="text-xs font-black text-sportOrange">4 / 5</span>
-        </div>
-        <div id="sc-rate-wellbeing" class="grid grid-cols-5 gap-1.5"></div>
-      </div>
-
-      <div class="p-4 rounded-2xl bg-sportBg border border-slate-200 space-y-2.5">
-        <div class="flex items-center justify-between">
-          <span class="font-heading font-extrabold text-sm text-sportDark">Готовність до занять</span>
-          <span id="sc-val-readiness" class="text-xs font-black text-sportOrange">4 / 5</span>
-        </div>
-        <div id="sc-rate-readiness" class="grid grid-cols-5 gap-1.5"></div>
-      </div>
+      <div class="p-4 rounded-2xl bg-sportBg border border-slate-200 space-y-2.5"><div class="flex items-center justify-between gap-2"><span class="font-heading font-extrabold text-sm text-sportDark">Якість сну</span><span id="sc-val-sleep" class="text-xs font-black text-sportOrange">Не обрано</span></div><div id="sc-rate-sleep" role="group" aria-label="Якість сну" class="grid grid-cols-5 gap-1.5"></div></div>
+<div class="p-4 rounded-2xl bg-sportBg border border-slate-200 space-y-2.5"><div class="flex items-center justify-between gap-2"><span class="font-heading font-extrabold text-sm text-sportDark">Самопочуття</span><span id="sc-val-wellbeing" class="text-xs font-black text-sportOrange">Не обрано</span></div><div id="sc-rate-wellbeing" role="group" aria-label="Самопочуття" class="grid grid-cols-5 gap-1.5"></div></div>
+<div class="p-4 rounded-2xl bg-sportBg border border-slate-200 space-y-2.5"><div class="flex items-center justify-between gap-2"><span class="font-heading font-extrabold text-sm text-sportDark">Бажання рухатися</span><span id="sc-val-readiness" class="text-xs font-black text-sportOrange">Не обрано</span></div><div id="sc-rate-readiness" role="group" aria-label="Бажання рухатися" class="grid grid-cols-5 gap-1.5"></div></div>
     </div>
-
-    <div>
-      <label for="sc-note" class="block text-xs font-bold text-sportDark mb-1">Коротка примітка (за бажанням)</label>
-      <input id="sc-note" type="text" oninput="updateSelfControlSummary()" placeholder="Наприклад: легка втома після тренування вчора, настрій бадьорий" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sportDark font-medium text-sm focus:border-sportOrange outline-none" />
-    </div>
+    <div><label for="sc-note" class="block text-xs font-bold text-sportDark mb-1">Примітка до заняття (необов'язково)</label><input id="sc-note" type="text" maxlength="160" autocomplete="off" placeholder="Наприклад: сподобався комплекс на гнучкість" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sportDark font-bold focus:border-sportOrange outline-none" /><p class="text-xs text-slate-600 mt-1">Не записуй ім'я, контакти, діагнози або інші персональні медичні відомості.</p></div>
   </div>
-
-  <!-- БЛОК 4: ЗВЕДЕНА КАРТКА САМОКОНТРОЛЮ СТУДЕНТА -->
   <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-md border-2 border-sportDark/15 space-y-6">
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-4">
-      <div>
-        <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-sportDark text-white mb-1.5">Блок 4 - Зведена картка</span>
-        <h3 class="font-heading font-black text-xl sm:text-2xl text-sportDark">Картка самоконтролю студента</h3>
-      </div>
-      <div class="flex flex-col items-start md:items-end gap-1">
-        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Статус готовності до занять</span>
-        <span id="sc-status-badge" class="px-3.5 py-1.5 rounded-xl bg-sportLime text-sportDark font-heading font-black text-sm">Звичайний режим</span>
-      </div>
+      <div><span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-sportDark text-white mb-1.5">Блок 4 - Зведена картка</span><h3 class="font-heading font-black text-xl sm:text-2xl text-sportDark">Картка навчальних прикладів і самоспостереження</h3></div>
+      <span class="px-3.5 py-1.5 rounded-xl bg-sportBlue/15 text-sportBlue font-heading font-black text-sm">Без медичного висновку</span>
     </div>
-
-    <!-- Student Info Inputs -->
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-      <div>
-        <label for="sc-student-name" class="block text-xs font-bold text-sportDark mb-1">ПІБ студента</label>
-        <input id="sc-student-name" type="text" placeholder="Прізвище та ім'я" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sportDark font-semibold text-sm focus:border-sportOrange outline-none" />
-      </div>
-      <div>
-        <label for="sc-student-group" class="block text-xs font-bold text-sportDark mb-1">Навчальна група</label>
-        <input id="sc-student-group" type="text" placeholder="Наприклад: КН-21" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sportDark font-semibold text-sm focus:border-sportOrange outline-none" />
-      </div>
-      <div>
-        <label for="sc-date" class="block text-xs font-bold text-sportDark mb-1">Дата заповнення</label>
-        <input id="sc-date" type="date" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sportDark font-semibold text-sm focus:border-sportOrange outline-none" />
-      </div>
-    </div>
-
-    <!-- Auto-pulled Indicators Summary Grid -->
+    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Сайт не надсилає ці дані й не записує їх до постійного сховища браузера. Вони залишаються на відкритій сторінці; щоб очистити їх, скористайся кнопкою «Очистити дані картки». Ти можеш скопіювати чи надрукувати картку самостійно. У разі спільного пристрою видали картку, скопійований текст і створений PDF після завершення роботи, якщо вони більше не потрібні.</p>
+    <div><label for="sc-date" class="block text-xs font-bold text-sportDark mb-1">Дата заповнення (необов'язково)</label><input id="sc-date" type="date" autocomplete="off" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sportDark font-bold focus:border-sportOrange outline-none" /></div>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-      <div class="p-3.5 rounded-2xl bg-sportBg border border-slate-200">
-        <div class="text-[11px] font-bold text-slate-400 uppercase">Індекс Руф'є</div>
-        <div id="sc-summary-ruffier" class="font-heading font-extrabold text-sm text-sportDark mt-1">Не розраховано</div>
-      </div>
-      <div class="p-3.5 rounded-2xl bg-sportBg border border-slate-200">
-        <div class="text-[11px] font-bold text-slate-400 uppercase">Пульсові зони</div>
-        <div id="sc-summary-hr" class="font-heading font-extrabold text-sm text-sportDark mt-1">Не розраховано</div>
-      </div>
-      <div class="p-3.5 rounded-2xl bg-sportBg border border-slate-200">
-        <div class="text-[11px] font-bold text-slate-400 uppercase">Ортостатична</div>
-        <div id="sc-summary-ortho" class="font-heading font-extrabold text-sm text-sportDark mt-1">Не введено</div>
-      </div>
-      <div class="p-3.5 rounded-2xl bg-sportBg border border-slate-200">
-        <div class="text-[11px] font-bold text-slate-400 uppercase">Проба Штанге</div>
-        <div id="sc-summary-stange" class="font-heading font-extrabold text-sm text-sportDark mt-1">Не введено</div>
-      </div>
-      <div class="p-3.5 rounded-2xl bg-sportBg border border-slate-200">
-        <div class="text-[11px] font-bold text-slate-400 uppercase">Суб'єктивно</div>
-        <div id="sc-summary-subj" class="font-heading font-extrabold text-sm text-sportDark mt-1">4.0 / 5</div>
-      </div>
+      <div class="p-3.5 rounded-2xl bg-sportBg border border-slate-200"><div class="text-[11px] font-bold text-slate-400 uppercase">Приклад Руф'є</div><div id="sc-summary-ruffier" class="font-heading font-extrabold text-sm text-sportDark mt-1">Не розраховано</div></div>
+<div class="p-3.5 rounded-2xl bg-sportBg border border-slate-200"><div class="text-[11px] font-bold text-slate-400 uppercase">Приклад ЧСС дорослого</div><div id="sc-summary-hr" class="font-heading font-extrabold text-sm text-sportDark mt-1">Не розраховано</div></div>
+<div class="p-3.5 rounded-2xl bg-sportBg border border-slate-200"><div class="text-[11px] font-bold text-slate-400 uppercase">Ортостатична: приклад</div><div id="sc-summary-ortho" class="font-heading font-extrabold text-sm text-sportDark mt-1">Не введено</div></div>
+<div class="p-3.5 rounded-2xl bg-sportBg border border-slate-200"><div class="text-[11px] font-bold text-slate-400 uppercase">Штанге: приклад</div><div id="sc-summary-stange" class="font-heading font-extrabold text-sm text-sportDark mt-1">Не введено</div></div>
+<div class="p-3.5 rounded-2xl bg-sportBg border border-slate-200"><div class="text-[11px] font-bold text-slate-400 uppercase">Самоспостереження</div><div id="sc-summary-subj" class="font-heading font-extrabold text-sm text-sportDark mt-1">Не обрано</div></div>
     </div>
-
-    <p id="sc-status-desc" class="text-xs sm:text-sm text-slate-600 bg-sportBg rounded-2xl p-4 border border-slate-200 leading-relaxed"></p>
-
-    <!-- Action Buttons -->
+    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed bg-sportBg rounded-2xl p-4 border border-slate-200">Ця картка не визначає норму, групу фізичного виховання, рівень підготовки чи готовність до фізичного навантаження. За потреби обговори самопочуття з викладачем або медичним фахівцем.</p>
     <div class="flex flex-wrap gap-3">
-      <button type="button" onclick="saveSelfControlCard()" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-sportLime hover:bg-sportLimeBright text-sportDark font-extrabold text-xs sm:text-sm shadow-md transition-all active:scale-95">
-        <span>Зберегти в пам'ять</span>
-      </button>
-      <button type="button" onclick="printSelfControlCard()" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-sportBlue hover:bg-sportBlueDeep text-white font-bold text-xs sm:text-sm shadow-md transition-all active:scale-95">
-        <span>Друкувати / Зберегти картку PDF</span>
-      </button>
-      <button type="button" onclick="copySelfControlSummary()" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white hover:bg-slate-100 text-sportDark border border-slate-300 font-bold text-xs sm:text-sm transition-all active:scale-95">
-        <span>Копіювати підсумок</span>
-      </button>
+      <button type="button" onclick="resetSelfControlCard()" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white hover:bg-slate-100 text-sportDark border border-slate-300 font-bold text-xs sm:text-sm transition-all active:scale-95">Очистити дані картки</button>
+      <button type="button" onclick="printSelfControlCard()" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-sportBlue hover:bg-sportBlueDeep text-white font-bold text-xs sm:text-sm shadow-md transition-all active:scale-95">Друкувати / Зберегти картку PDF</button>
+      <button type="button" onclick="copySelfControlSummary()" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white hover:bg-slate-100 text-sportDark border border-slate-300 font-bold text-xs sm:text-sm transition-all active:scale-95">Копіювати підсумок</button>
+      <button type="button" onclick="clearLegacySelfControl()" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white hover:bg-slate-100 text-sportDark border border-slate-300 font-bold text-xs sm:text-sm transition-all active:scale-95">Очистити старі записи в браузері</button>
     </div>
+    <p class="text-xs text-slate-600">Окрема кнопка очищення старих записів видаляє лише раніше збережені відомості калькуляторів і картки самоспостереження з цього браузера.</p>
   </div>
 </div>
