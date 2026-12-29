@@ -242,3 +242,29 @@ header .group > div:first-child { flex-shrink: 0; }
 #tab-movement button:focus-visible,#tab-movement input:focus-visible,#tab-movement a:focus-visible{outline:3px solid #f97316;outline-offset:3px}
 @media(max-width:760px){.move-card{padding:15px}.move-choices,.move-grid{grid-template-columns:minmax(0,1fr)}.move-choices{gap:13px}.move-options{grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr))}.move-clock-card{padding:15px}.move-grid .move-clock-card{order:-1}.move-route-head{align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){.move-meter span{transition:none}}
+
+
+/* Арбітр: тактичний планшет */
+.arb-tactical{background:#0d2230;border:1px solid #203d4d;border-radius:16px;overflow:hidden;box-shadow:0 8px 20px #0f233018}
+.arb-tactical svg{display:block;width:100%;height:auto;max-width:none}
+.arb-tactical figcaption{padding:9px 12px;background:#142e3d;border-top:1px solid #314d5b;color:#dae7ec;font-size:.78rem;font-weight:650;letter-spacing:.015em;line-height:1.45}
+.arb-workspace{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}
+.arb-board{width:min(100%,495px);border:5px solid #203442;box-shadow:0 5px 18px #15273122;border-radius:10px}
+.arb-square.light{background:#f0e6d0;color:#283c43}
+.arb-square.dark{background:#729989;color:#172d35}
+.arb-piece{width:94%;height:94%;filter:drop-shadow(0 1px 1px #15273144)}
+.arb-square.destination{box-shadow:inset 0 0 0 3px #f7bd39}
+.arb-square[aria-pressed=true]{box-shadow:inset 0 0 0 4px #d97706}
+.arb-coordinate{z-index:1;font-size:clamp(.52rem,1.65vw,.82rem)}
+.arb-video-card{padding:0;overflow:hidden;background:#fff;box-shadow:0 5px 15px #1527310c;display:flex;flex-direction:column}
+.arb-video-card h3,.arb-video-card>p,.arb-video-card details,.arb-video-cta{margin:12px 16px 0}
+.arb-video-card>p{flex:1;color:#334155;line-height:1.5}
+.arb-video-media{display:flex;align-items:center;gap:13px;min-height:88px;padding:13px 16px;background:linear-gradient(125deg,#102c3e,#224c61);border-bottom:3px solid #f28b44;color:white}
+.arb-video-media>span{color:#ffd36b;flex:none}.arb-video-media>div{min-width:0;display:grid;gap:3px}
+.arb-video-type{font-size:.69rem;font-weight:900;letter-spacing:.1em;color:#ffd36b}
+.arb-video-label{font-size:.86rem;font-weight:750;line-height:1.4;color:#e1eff4;overflow-wrap:anywhere}
+.arb-video-cta .arb-link{display:block;border-radius:11px;padding:12px 14px;min-height:43px;text-decoration:none;font-weight:850;background:#152731;color:#fff}
+.arb-video-cta .arb-link:hover{background:#294657}
+.arb-video-card details{margin-bottom:15px;border-top:1px solid #d8e0e6}
+.arb-video-card details p{font-size:.9rem}
+@media(max-width:760px){.arb-workspace{grid-template-columns:minmax(0,1fr)}.arb-tactical{border-radius:11px}.arb-tactical figcaption{font-size:.74rem;padding:8px 10px}.arb-board{border-width:3px}}
