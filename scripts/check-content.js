@@ -67,14 +67,7 @@ function checkContent(name, data) {
     }
   }
   if (name === 'norms') {
-    for (const group of ['male', 'female']) {
-      for (const year of ['1', '2', '3', '4']) {
-        for (const key of ['run100', 'jump', 'pushups', 'abs', 'flex']) {
-          const label = [group, year, key].join(' / ');
-          const values = list(data[group]?.[year]?.[key], label, 3);
-          requireValue(values.every(Number.isFinite), label);
-        }
-      }
-    }
+    requireValue(data.status === 'pending', 'status');
+    fields(data, 'message');
   }
 }

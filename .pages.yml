@@ -419,44 +419,19 @@ content:
                 component: key
   - type: file
     name: norms
-    label: Пороги оцінювання
+    label: Нормативи (очікуються)
     path: content/norms.json
     operations: false
     fields:
-      - name: male
-        label: Хлопці
-        type: object
+      - name: status
+        label: Стан
+        type: string
+        hidden: true
+      - name: message
+        label: Інформація для здобувачів освіти
+        type: text
         required: true
-        fields:
-          - name: "1"
-            component: thresholds
-            label: 1 курс
-          - name: "2"
-            component: thresholds
-            label: 2 курс
-          - name: "3"
-            component: thresholds
-            label: 3 курс
-          - name: "4"
-            component: thresholds
-            label: 4 курс
-      - name: female
-        label: Дівчата
-        type: object
-        required: true
-        fields:
-          - name: "1"
-            component: thresholds
-            label: 1 курс
-          - name: "2"
-            component: thresholds
-            label: 2 курс
-          - name: "3"
-            component: thresholds
-            label: 3 курс
-          - name: "4"
-            component: thresholds
-            label: 4 курс
+
 components:
   key:
     type: string
