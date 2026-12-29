@@ -1,7 +1,7 @@
 // Порядок файлів НМК визначає порядок дисциплін у меню.
 const calcTabs = ['norms', 'ruffier', 'hr', 'selfcontrol'];
 const tabs = {
-  home: { data: ['challenges', 'sections'], init: initHome },
+  home: { data: ['challenges', 'sections', 'sport-news'], init: initHome },
   portfolio: { data: ['portfolio'], init: initPortfolio },
   nmk: {
     data: ['nmk/fizkultura', 'nmk/fizvyh', 'nmk/zakhyst-ukrainy', 'nmk/osnovy-sprotyvu'],
@@ -34,7 +34,9 @@ async function loadTab(name, read) {
   try {
     const [view, values, parts] = await Promise.all([
       html(name),
-      Promise.all(section.data.map(id => loadContent(id, read))),
+      Promise.all(section.data.map(id => id === 'sport-news'
+        ? loadContent(id, read).catch(() => null)
+        : loadContent(id, read))),
       name === 'calculators' ? Promise.all(calcTabs.map(id => html('calculators/' + id))) : []
     ]);
     return { view, values, parts };
@@ -88,7 +90,9 @@ async function startSite(read) {
 }
 
 async function readSiteFile(path) {
-  const response = await fetch('./' + path + '?v=20261229-4');
+  const version = '?v=20261229-5';
+  // Добірка оновлюється незалежно від основного коду. Перевіряємо статичний JSON на GitHub, не WordPress.
+  const response = await fetch('./' + path + version, path === 'content/sport-news.json' ? { cache: 'no-cache' } : undefined);
   if (!response.ok) throw new Error('Не вдалося відкрити ' + path);
   return response.text();
 }

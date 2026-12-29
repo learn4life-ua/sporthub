@@ -1,6 +1,6 @@
 let dailyChallenges, sportsSections;
 
-function initHome(challenges, sections) {
+function initHome(challenges, sections, sportNews) {
   dailyChallenges = challenges.challenges;
   sportsSections = sections.sections;
   const categories = new Set(sportsSections.map(section => section.category));
@@ -10,6 +10,7 @@ function initHome(challenges, sections) {
   document.getElementById('challenge-title').textContent = dailyChallenges[0].title;
   document.getElementById('challenge-desc').textContent = dailyChallenges[0].desc;
   renderSections();
+  renderSportNews(sportNews);
 }
 
 let lastChallengeIdx = 0;
@@ -78,4 +79,53 @@ function toggleSectionDetails(id) {
   const isHidden = box.classList.contains('hidden');
   box.classList.toggle('hidden');
   if (chevron) chevron.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+}
+
+
+// Знімок публічної рубрики оновлюється окремо. Відвідувачі не звертаються до WordPress API.
+function renderSportNews(snapshot) {
+  const grid = document.getElementById('sport-news-grid');
+  const updated = document.getElementById('sport-news-updated');
+  if (!grid || !Array.isArray(snapshot?.posts)) return;
+  const safeCollegeUrl = (input, image = false) => {
+    if (typeof input !== 'string' || !input) return '';
+    try {
+      const url = new URL(input);
+      if (url.origin !== 'https://agrokoledg.poltava.ua' || url.username || url.password) return '';
+      if (image && !url.pathname.startsWith('/wp-content/uploads/')) return '';
+      return url.href;
+    } catch (err) { return ''; }
+  };
+  const isoDate = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : '';
+  const dateText = value => value.split('-').reverse().join('.');
+  const cards = snapshot.posts.slice(0, 6).map(post => {
+    const url = safeCollegeUrl(post?.url);
+    const date = isoDate(post?.date);
+    if (!url || !date || typeof post?.title !== 'string' || !post.title.trim()) return '';
+    const image = safeCollegeUrl(post.image, true);
+    const width = Number.isInteger(post.width) && post.width > 0 && post.width <= 1200 ? post.width : 300;
+    const height = Number.isInteger(post.height) && post.height > 0 && post.height <= 1200 ? post.height : 225;
+    return `<article class="sport-news-card bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-lg transition-all">
+      <a href="${escapeText(url)}" class="sport-news-link" target="_blank" rel="noopener noreferrer">
+        ${image ? `<div class="sport-news-media"><img src="${escapeText(image)}" alt="" width="${width}" height="${height}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>` : ''}
+        <div class="sport-news-body">
+          <time datetime="${date}" class="text-xs font-bold text-slate-500">${dateText(date)}</time>
+          <h3 class="font-heading text-lg font-extrabold text-sportDark">${escapeText(post.title)}</h3>
+          <span class="text-xs font-bold text-sportDark">Читати допис ↗</span>
+        </div>
+      </a>
+    </article>`;
+  }).filter(Boolean);
+  if (!cards.length) return;
+  grid.innerHTML = cards.join('');
+  grid.querySelectorAll('.sport-news-media img').forEach(img => {
+    const removeBroken = () => img.closest('.sport-news-media')?.remove();
+    img.addEventListener('error', removeBroken, { once: true });
+    if (img.complete && !img.naturalWidth) removeBroken();
+  });
+  const date = isoDate(snapshot.updated);
+  if (updated && date) {
+    updated.textContent = 'Добірка станом на ' + dateText(date);
+    updated.hidden = false;
+  }
 }
