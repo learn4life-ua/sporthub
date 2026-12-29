@@ -39,6 +39,6 @@ window.initMovement=function(d){
  config.addEventListener('change',e=>{if(e.target.name==='move-place')note();if(route){pause();by('move-place-note').textContent=d.places.find(x=>x.id===selected('move-place')).note+' Натисни «Скласти маршрут», щоб застосувати нові налаштування.'}});
  by('move-build').addEventListener('click',generate);
  container.addEventListener('click',e=>{const b=e.target.closest('[data-move]');if(!b||!route)return;switch(b.dataset.move){case'start':clock!==null?pause():start();break;case'reset-step':pause(false);remaining=route[current].seconds;updateClock();by('move-timer-status').textContent='Час етапу скинуто.';break;case'complete':step('completed');break;case'skip':step('skipped');break;case'finish':pause(false);current=route.length;render(true);break;case'repeat':pause(false);current=0;states=[];remaining=route[0].seconds;render(true);break;case'change':pause(false);by('move-build').focus();config.scrollIntoView({block:'start',behavior:'auto'});break}});
- document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});window.addEventListener('hashchange',()=>{if(location.hash!=='#movement')pause()});note();
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});window.addEventListener('hashchange',()=>{if(location.hash!=='#movement')pause()});const panel=by('tab-movement');new MutationObserver(()=>{if(!panel.classList.contains('active'))pause()}).observe(panel,{attributes:true,attributeFilter:['class']});note();
 };
 })();

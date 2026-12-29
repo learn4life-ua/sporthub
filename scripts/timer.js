@@ -10,6 +10,10 @@ function initTimer(presets) {
     button.querySelector('p').textContent = preset.description;
   }
   resetTimer();
+  // Не залишаємо активний звуковий відлік у прихованому розділі.
+  const panel = document.getElementById('tab-timer');
+  new MutationObserver(() => { if (timerRunning && !panel.classList.contains('active')) pauseTimer(); }).observe(panel, { attributes: true, attributeFilter: ['class'] });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && timerRunning) pauseTimer(); });
 }
 
 const RING_CIRCUMFERENCE = 2 * Math.PI * 96;
@@ -119,7 +123,7 @@ function handlePhaseTransition() {
       timerPhase = 'done';
       secondsLeft = 0;
       playBeep(980, 0.25);
-      showToast('Комплекс успішно завершено!');
+      showToast('Запланований відлік завершився');
     }
   } else if (timerPhase === 'rest') {
     currentExIndex++;
@@ -181,10 +185,10 @@ function updateTimerUI() {
     badgeEl.textContent = 'Готово';
     badgeEl.className = 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold uppercase tracking-wider bg-sportBlue text-white';
     ringEl.setAttribute('stroke', '#0EA5E9');
-    nameEl.textContent = 'Чудова робота!';
-    tipEl.textContent = 'Комплекс завершено. Відпочинь і, за потреби, попий води.';
+    nameEl.textContent = 'Відлік завершено';
+    tipEl.textContent = 'Відлік завершено або етапи пропущено. Він не вимірює фактично виконані вправи. Відпочинь у зручному положенні.';
   } else {
-    badgeEl.textContent = 'Готовий до старту';
+    badgeEl.textContent = 'Відлік не запущено';
     badgeEl.className = 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold uppercase tracking-wider bg-sportOrange/20 text-sportOrange border border-sportOrange/40';
     ringEl.setAttribute('stroke', '#FF5722');
     nameEl.textContent = ex.name;
@@ -202,18 +206,18 @@ function updateTimerUI() {
 
   document.getElementById('timer-queue-list').innerHTML = preset.exercises.map((item, idx) => {
     const isCurrent = idx === currentExIndex && timerPhase !== 'done';
-    const isDone = idx < currentExIndex || timerPhase === 'done';
+    const isPast = idx < currentExIndex || timerPhase === 'done';
     return `
       <li class="p-3 rounded-2xl border flex items-center justify-between gap-3 ${
-        isCurrent ? 'border-sportOrange bg-sportOrange/10' : isDone ? 'border-sportLime/40 bg-sportLime/10' : 'border-slate-100 bg-white'
+        isCurrent ? 'border-sportOrange bg-sportOrange/10' : isPast ? 'border-sportLime/40 bg-sportLime/10' : 'border-slate-100 bg-white'
       }">
         <div class="flex items-center gap-3">
           <span class="w-7 h-7 rounded-xl text-xs font-extrabold flex items-center justify-center ${
-            isCurrent ? 'bg-sportOrange text-white' : isDone ? 'bg-sportLime text-sportDark' : 'bg-slate-100 text-slate-600'
-          }">${isDone ? '✓' : idx + 1}</span>
+            isCurrent ? 'bg-sportOrange text-white' : isPast ? 'bg-sportLime text-sportDark' : 'bg-slate-100 text-slate-600'
+          }">${idx + 1}</span>
           <span class="font-bold text-sm text-sportDark">${escapeText(item.name)}</span>
         </div>
-        <span class="text-xs font-bold text-slate-400 shrink-0">${preset.work} с</span>
+        <span class="text-xs font-bold text-slate-400 shrink-0">${isPast ? 'Минулий етап' : preset.work + ' с'}</span>
       </li>
     `;
   }).join('');

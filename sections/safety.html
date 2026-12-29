@@ -12,9 +12,7 @@
       </p>
     </div>
 
-    <span id="safety-cert-status-badge" class="hidden self-start md:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-sportLime text-sportDark font-heading font-black text-xs sm:text-sm shadow-sm">
-      <span>✓ Самоперевірку завершено</span>
-    </span>
+    
   </div>
 
   <!-- Block 1: Interactive Location Checklist -->
@@ -22,7 +20,7 @@
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <div>
         <h3 class="font-heading font-extrabold text-xl text-sportDark">1. Правила за місцем занять</h3>
-        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Позначай правила, з якими ознайомився. Позначки зберігаються лише у цьому браузері; їх можна скинути.</p>
+        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Позначай правила, з якими ознайомився. Позначки зберігаються лише у цьому браузері; їх можна скинути. Це лише власні позначки ознайомлення, не підтвердження інструктажу.</p>
       </div>
       <button type="button" onclick="resetSafetyChecklist()" class="self-start sm:self-auto px-3.5 py-2 rounded-xl bg-sportBg hover:bg-slate-200 text-xs font-bold text-slate-600 transition-all">
         Скинути позначки
@@ -32,14 +30,14 @@
     <div class="space-y-2">
       <div class="flex items-center justify-between text-xs sm:text-sm font-bold">
         <span class="text-sportDark">Прогрес ознайомлення</span>
-        <span id="safety-progress-text" class="text-sportLime font-extrabold">0% ознайомлено (0/20)</span>
+        <span id="safety-progress-text" aria-live="polite" class="text-sportLime font-extrabold">0% позначено (0/20)</span>
       </div>
       <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
         <div id="safety-progress-bar" class="h-full bg-gradient-to-r from-sportLime to-sportLimeBright rounded-full transition-all duration-300" style="width: 0%;"></div>
       </div>
     </div>
 
-    <div id="safety-locations-bar" class="flex flex-wrap gap-2" role="group" aria-label="Локації інструктажу">
+    <div id="safety-locations-bar" class="flex flex-wrap gap-2" role="group" aria-label="Місце занять">
 
     </div>
 
@@ -71,7 +69,7 @@
   <div class="space-y-4">
     <div>
       <h3 class="font-heading font-extrabold text-xl sm:text-2xl text-sportDark">2. Алгоритми домедичної допомоги</h3>
-      <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Натисни на картку, щоб відкрити покрокові дії та заборони.</p>
+      <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Прочитай алгоритми, а потім перевір себе. Практичні навички, зокрема серцево-легеневу реанімацію (СЛР), відпрацьовують з підготовленим інструктором на манекені.</p>
     </div>
     <div id="first-aid-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
 
@@ -97,7 +95,7 @@
         3. Експрес-перевірка (5 запитань)
       </span>
       <h3 class="font-heading font-extrabold text-xl sm:text-2xl text-sportDark">Самоперевірка знань</h3>
-      <p class="text-sm text-slate-600 mt-1">Відповіді й результати не зберігаються та не передаються. За бажанням можна сформувати довідковий лист для себе; він не є документом про проходження інструктажу чи допуском до занять.</p>
+      <p class="text-sm text-slate-600 mt-1">Відповіді й результати не записуються у сховище браузера та не передаються. Незалежно від кількості правильних відповідей можна повторити завдання або сформувати лист для себе. Він не є підтвердженням офіційного інструктажу чи допуском до занять.</p>
     </div>
 
     <!-- Active Test State -->
@@ -115,7 +113,7 @@
       <h4 id="safety-q-text" class="font-heading font-extrabold text-lg sm:text-xl text-sportDark leading-snug"></h4>
       <div id="safety-q-options" class="space-y-2.5"></div>
 
-      <div id="safety-q-feedback" class="hidden rounded-2xl p-4 border text-sm leading-relaxed">
+      <div id="safety-q-feedback" role="status" class="hidden rounded-2xl p-4 border text-sm leading-relaxed">
         <p id="safety-q-feedback-title" class="font-heading font-extrabold mb-1"></p>
         <p id="safety-q-feedback-text"></p>
       </div>
@@ -129,7 +127,7 @@
 
     <!-- Test Result & Certificate State -->
     <div id="safety-test-result" class="hidden space-y-5">
-      <div id="safety-result-banner" class="rounded-2xl p-5 border text-center space-y-2">
+      <div id="safety-result-banner" role="status" class="rounded-2xl p-5 border text-center space-y-2">
         <h4 id="safety-result-title" class="font-heading font-black text-xl"></h4>
         <p id="safety-result-desc" class="text-sm"></p>
       </div>
@@ -137,16 +135,7 @@
       <!-- Certificate Generation Form (if passed) -->
       <form id="safety-cert-form" onsubmit="generateSafetyCertificate(event)" class="hidden bg-sportBg rounded-2xl p-5 border border-slate-200 space-y-4">
         <h4 class="font-heading font-extrabold text-base text-sportDark">Сформувати лист самоперевірки</h4>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label for="safety-student-name" class="block text-xs font-bold text-sportDark mb-1">Ім’я або псевдонім (необов’язково)</label>
-            <input id="safety-student-name" type="text" placeholder="За бажанням" maxlength="100" autocomplete="off" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sportDark font-semibold text-sm focus:border-sportOrange outline-none" />
-          </div>
-          <div>
-            <label for="safety-student-group" class="block text-xs font-bold text-sportDark mb-1">Група (необов’язково)</label>
-            <input id="safety-student-group" type="text" placeholder="За бажанням" maxlength="40" autocomplete="off" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sportDark font-semibold text-sm focus:border-sportOrange outline-none" />
-          </div>
-        </div>
+        <p class="text-sm text-slate-600">Лист містить лише кількість правильних відповідей і дату. Персональні дані не потрібні.</p>
         <button type="submit" class="w-full py-3 px-5 rounded-2xl bg-sportLime hover:bg-sportLimeBright text-sportDark font-extrabold text-sm shadow-md transition-all active:scale-95">
           Сформувати лист
         </button>
@@ -156,12 +145,10 @@
       <div id="safety-cert-card" class="hidden stadium-header text-white rounded-3xl p-6 border-2 border-sportLime space-y-4">
         <div class="flex items-center justify-between gap-2">
           <span class="text-xs font-extrabold uppercase tracking-wider text-sportLimeBright">Результат самоперевірки</span>
-          <span class="px-2.5 py-1 rounded-lg bg-sportLime text-sportDark text-xs font-black">Пройдено</span>
+          <span class="px-2.5 py-1 rounded-lg bg-sportLime text-sportDark text-xs font-black">Для себе</span>
         </div>
         <h4 class="font-heading font-black text-xl text-white">Лист самоперевірки з безпеки</h4>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm bg-white/10 rounded-2xl p-4 border border-white/15">
-          <div><span class="text-slate-400 text-xs block">Студент:</span><strong id="cert-name" class="text-white"></strong></div>
-          <div><span class="text-slate-400 text-xs block">Група:</span><strong id="cert-group" class="text-white"></strong></div>
           <div><span class="text-slate-400 text-xs block">Результат тесту:</span><strong id="cert-score" class="text-sportLimeBright"></strong></div>
           <div><span class="text-slate-400 text-xs block">Дата самоперевірки:</span><strong id="cert-date" class="text-white"></strong></div>
         </div>
@@ -176,7 +163,7 @@
         </div>
       </div>
 
-      <!-- Retry Button (if failed) -->
+      <!-- Repeat self-assessment at any score -->
       <div id="safety-retry-wrap" class="hidden text-center">
         <button type="button" onclick="restartSafetyTest()" class="px-6 py-3 rounded-2xl bg-sportOrange hover:bg-sportOrangeHover text-white font-extrabold text-sm shadow-md transition-all active:scale-95">
           Спробувати ще раз

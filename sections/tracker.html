@@ -5,12 +5,12 @@
         Трекер активного тижня
       </h2>
       <p class="text-slate-600 text-sm sm:text-base mt-1">
-        Обери орієнтовні ідеї активності на тиждень. Заміна вправи на доступний рух або запланований відпочинок теж є частиною плану. Позначки зберігаються лише у цьому браузері.
+        Обери орієнтовні ідеї активності на тиждень. Заміна вправи на доступний рух або запланований відпочинок теж є частиною плану. Для кожної цілі зберігається окремий набір позначок лише в цьому браузері. На початку нового тижня скинь позначки відповідного плану.
       </p>
     </div>
 
     <button type="button" onclick="resetTrackerProgress()" class="self-start md:self-auto px-4 py-2 rounded-xl bg-white border border-slate-200 hover:border-sportRed hover:text-sportRed text-sm font-bold text-slate-600 transition-all">
-      Скинути прогрес
+      Скинути позначки поточної цілі
     </button>
   </div>
 
@@ -25,8 +25,8 @@
     <div class="lg:col-span-8 bg-white rounded-3xl p-6 shadow-md border border-slate-200/80 space-y-5">
       <div class="space-y-2">
         <div class="flex items-center justify-between text-sm font-bold">
-          <span class="text-sportDark">Прогрес тижня</span>
-          <span id="tracker-percent" class="font-heading font-extrabold text-sportLime">0%</span>
+          <span class="text-sportDark">Позначки плану</span>
+          <span id="tracker-percent" aria-live="polite" class="font-heading font-extrabold text-sportLime">0%</span>
         </div>
         <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden">
           <div id="tracker-progress-bar" class="h-full bg-gradient-to-r from-sportLime to-sportLimeBright rounded-full transition-all duration-500" style="width: 0%;"></div>
@@ -65,7 +65,7 @@
             <svg class="w-6 h-6 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>
           </div>
           <div>
-            <h4 class="font-heading font-bold text-sm text-sportDark">Тиждень чемпіона</h4>
+            <h4 class="font-heading font-bold text-sm text-sportDark">П’ять позначок</h4>
             <p class="text-xs text-slate-500">Познач 5 днів плану</p>
           </div>
         </div>

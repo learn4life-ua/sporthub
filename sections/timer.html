@@ -5,7 +5,7 @@
         Спортивний таймер тренувань
       </h2>
       <p class="text-slate-600 text-sm sm:text-base mt-1">
-        Обери навчальний комплекс і використовуй електронний таймер зі звуковими підказками. Інтервали орієнтовні, а не норматив.
+        Обери навчальний комплекс і використовуй електронний таймер зі звуковими підказками. Інтервали орієнтовні, а не норматив. Таймер фіксує тільки відлік часу, а не виконання рухів; етапи можна пропускати.
       </p>
     </div>
 
@@ -60,7 +60,7 @@
           <circle id="timer-ring" class="timer-ring-circle" cx="110" cy="110" r="96" fill="none" stroke="#FF5722" stroke-width="12" stroke-linecap="round" stroke-dasharray="603.19" stroke-dashoffset="0"></circle>
         </svg>
         <div class="absolute inset-0 flex flex-col items-center justify-center">
-          <div id="timer-digits" class="font-heading font-black text-5xl tracking-tight text-white">00:30</div>
+          <div id="timer-digits" role="timer" aria-live="off" class="font-heading font-black text-5xl tracking-tight text-white">00:30</div>
           <div id="timer-step-counter" class="text-xs font-bold text-slate-400 mt-1">Вправа 1 з 5</div>
         </div>
       </div>

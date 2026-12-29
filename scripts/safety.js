@@ -30,7 +30,7 @@ function renderSafetyLocations() {
   bar.innerHTML = safetyLocations.map(loc => {
     const active = loc.id === activeSafetyLocId;
     return `
-      <button type="button" onclick="selectSafetyLocation('${loc.id}')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+      <button type="button" onclick="selectSafetyLocation('${loc.id}')" aria-pressed="${active}" id="safety-loc-${loc.id}" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
         active ? 'bg-sportDark text-white shadow-sm' : 'bg-sportBg text-sportDark hover:bg-slate-200'
       }">
         ${escapeText(loc.name)}
@@ -43,12 +43,14 @@ function selectSafetyLocation(locId) {
   activeSafetyLocId = locId;
   renderSafetyLocations();
   renderSafetyRules();
+  document.getElementById('safety-loc-' + locId)?.focus();
 }
 
 function toggleSafetyRule(key) {
   safetyCheckedMap[key] = !safetyCheckedMap[key];
   storageSet(SAFETY_CHECK_KEY, safetyCheckedMap);
   renderSafetyRules();
+  document.getElementById('safety-rule-' + key)?.focus();
 }
 
 function resetSafetyChecklist() {
@@ -70,7 +72,7 @@ function renderSafetyRules() {
       <label class="flex items-start gap-3 p-3.5 rounded-2xl border cursor-pointer transition-all ${
         checked ? 'bg-sportLime/10 border-sportLime' : 'bg-sportBg/70 border-slate-200 hover:border-sportOrange/50'
       }">
-        <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleSafetyRule('${key}')" class="w-5 h-5 mt-0.5 rounded accent-sportLime cursor-pointer shrink-0" />
+        <input id="safety-rule-${key}" type="checkbox" ${checked ? 'checked' : ''} onchange="toggleSafetyRule('${key}')" class="w-5 h-5 mt-0.5 rounded accent-sportLime cursor-pointer shrink-0" />
         <span class="text-xs sm:text-sm font-medium ${checked ? 'text-sportDark line-through opacity-80' : 'text-sportDark'}">${escapeText(rule)}</span>
       </label>
     `;
@@ -82,7 +84,7 @@ function renderSafetyRules() {
     return sum + l.rules.filter((_, i) => safetyCheckedMap[`${l.id}_${i}`]).length;
   }, 0);
   const pct = totalRules > 0 ? Math.round((doneRules / totalRules) * 100) : 0;
-  document.getElementById('safety-progress-text').textContent = `${pct}% ознайомлено (${doneRules}/${totalRules})`;
+  document.getElementById('safety-progress-text').textContent = `${pct}% позначено (${doneRules}/${totalRules})`;
   document.getElementById('safety-progress-bar').style.width = `${pct}%`;
 }
 
@@ -96,16 +98,16 @@ function renderFirstAidCards() {
         <h4 class="font-heading font-extrabold text-base sm:text-lg text-sportDark leading-snug">${escapeText(p.title)}</h4>
       </div>
       <div>
-        <button type="button" onclick="toggleFirstAid('${p.id}')" class="w-full py-2.5 px-4 rounded-xl bg-sportBg hover:bg-sportDark hover:text-white text-sportDark font-bold text-xs sm:text-sm flex items-center justify-between transition-all">
+        <button type="button" onclick="toggleFirstAid('${p.id}')" aria-expanded="false" aria-controls="fa-body-${p.id}" id="fa-toggle-${p.id}" class="w-full py-2.5 px-4 rounded-xl bg-sportBg hover:bg-sportDark hover:text-white text-sportDark font-bold text-xs sm:text-sm flex items-center justify-between transition-all">
           <span>Відкрити алгоритм дій</span>
           <svg id="fa-arrow-${p.id}" class="w-4 h-4 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
         </button>
         <div id="fa-body-${p.id}" class="hidden mt-3 pt-3 border-t border-slate-100 space-y-3 text-xs sm:text-sm">
           <div class="p-3 rounded-xl bg-sportLime/10 border border-sportLime/30 space-y-1.5">
             <div class="font-heading font-extrabold text-sportLime">Що робити крок за кроком:</div>
-            <ul class="list-disc pl-4 space-y-1 text-sportDark">
+            <ol class="list-decimal pl-4 space-y-1 text-sportDark">
               ${p.doSteps.map(s => `<li>${escapeText(s)}</li>`).join('')}
-            </ul>
+            </ol>
           </div>
           <div class="p-3 rounded-xl bg-sportRed/10 border border-sportRed/30 space-y-1.5">
             <div class="font-heading font-extrabold text-sportRed">Чого робити НЕ МОЖНА:</div>
@@ -125,6 +127,7 @@ function toggleFirstAid(id) {
   if (!body) return;
   const hidden = body.classList.contains('hidden');
   body.classList.toggle('hidden');
+  document.getElementById('fa-toggle-' + id)?.setAttribute('aria-expanded', String(hidden));
   if (arrow) arrow.style.transform = hidden ? 'rotate(180deg)' : 'rotate(0deg)';
 }
 
@@ -187,12 +190,15 @@ function selectSafetyOption(selectedIdx) {
   const nextBtn = document.getElementById('safety-q-next-btn');
   nextBtn.textContent = safetyQIdx === safetyQuestions.length - 1 ? 'Завершити тест' : 'Наступне запитання';
   nextBtn.classList.remove('hidden');
+  nextBtn.focus();
 }
 
 function nextSafetyQuestion() {
+  if (!safetyQAnswered) return;
   if (safetyQIdx < safetyQuestions.length - 1) {
     safetyQIdx++;
     renderSafetyQuestion();
+    document.querySelector('.safety-opt-btn')?.focus();
   } else {
     finishSafetyTest();
   }
@@ -202,36 +208,31 @@ function finishSafetyTest() {
   document.getElementById('safety-test-active').classList.add('hidden');
   document.getElementById('safety-test-result').classList.remove('hidden');
 
-  const passed = safetyQScore >= 4;
+  const allCorrect = safetyQScore === safetyQuestions.length;
   const banner = document.getElementById('safety-result-banner');
   const title = document.getElementById('safety-result-title');
   const desc = document.getElementById('safety-result-desc');
 
-  banner.className = passed
+  banner.className = allCorrect
     ? 'rounded-2xl p-5 border text-center space-y-2 bg-sportLime/15 border-sportLime text-sportDark'
     : 'rounded-2xl p-5 border text-center space-y-2 bg-sportOrange/15 border-sportOrange text-sportDark';
 
-  title.textContent = passed
-    ? `Тест успішно складено! (${safetyQScore} з ${safetyQuestions.length})`
-    : `Потрібно повторити правила (${safetyQScore} з ${safetyQuestions.length})`;
-  desc.textContent = passed
-    ? 'За бажанням сформуй довідковий лист самоперевірки (не офіційний інструктаж).'
-    : 'Ще раз ознайомся з правилами та спробуй повторити тест. Лист доступний за 4 правильних відповідей із 5.';
+  title.textContent = `Самоперевірку завершено: ${safetyQScore} з ${safetyQuestions.length}`;
+  desc.textContent = allCorrect
+    ? 'Усі відповіді правильні. Практичні навички домедичної допомоги відпрацьовують окремо з інструктором.'
+    : 'Повтори правила, у яких помилився, і спробуй ще раз. Результат не є оцінкою допуску до занять.';
 
-  document.getElementById('safety-cert-form').classList.toggle('hidden', !passed);
+  document.getElementById('safety-cert-form').classList.remove('hidden');
   document.getElementById('safety-cert-card').classList.add('hidden');
-  document.getElementById('safety-retry-wrap').classList.toggle('hidden', passed);
+  document.getElementById('safety-retry-wrap').classList.remove('hidden');
+  document.getElementById('safety-cert-form').querySelector('button')?.focus();
 }
 
 function generateSafetyCertificate(event) {
   event.preventDefault();
-  const name = document.getElementById('safety-student-name').value.trim();
-  const group = document.getElementById('safety-student-group').value.trim();
-  if (safetyQScore < 4) return;
+  if (!safetyQAnswered || safetyQIdx !== safetyQuestions.length - 1) return;
 
   savedSafetyCert = {
-    name: name || 'Не зазначено',
-    group: group || 'Не зазначено',
     score: `${safetyQScore} / ${safetyQuestions.length}`,
     date: new Date().toLocaleDateString('uk-UA')
   };
@@ -246,24 +247,20 @@ function showSavedSafetyCertificate(cert) {
   document.getElementById('safety-cert-form').classList.add('hidden');
   document.getElementById('safety-retry-wrap').classList.add('hidden');
   document.getElementById('safety-cert-card').classList.remove('hidden');
-  document.getElementById('safety-cert-status-badge').classList.remove('hidden');
 
-  document.getElementById('cert-name').textContent = cert.name;
-  document.getElementById('cert-group').textContent = cert.group;
   document.getElementById('cert-score').textContent = cert.score;
   document.getElementById('cert-date').textContent = cert.date;
+  document.getElementById('safety-cert-card').querySelector('button')?.focus();
 }
 
 function restartSafetyTest() {
   savedSafetyCert = null;
   safetyQIdx = 0;
   safetyQScore = 0;
-  document.getElementById('safety-student-name').value = '';
-  document.getElementById('safety-student-group').value = '';
-  document.getElementById('safety-cert-status-badge').classList.add('hidden');
   document.getElementById('safety-cert-card').classList.add('hidden');
   document.getElementById('safety-result-banner').classList.remove('hidden');
   renderSafetyQuestion();
+  document.querySelector('.safety-opt-btn')?.focus();
 }
 
 function printSafetyCertificate() {
@@ -272,7 +269,7 @@ function printSafetyCertificate() {
     <div style="border:2px solid #0F172A;border-radius:16px;padding:24px;max-width:680px;margin:0 auto;">
       <p style="font-size:12px;text-transform:uppercase;color:#22C55E;font-weight:800;margin:0 0 6px 0;">СпортХаб - Фізичне виховання коледжу</p>
       <h1 style="font-size:22px;font-weight:900;margin:0 0 16px 0;color:#0F172A;">ЛИСТ САМОПЕРЕВІРКИ ЗНАНЬ З БЕЗПЕКИ</h1>
-      <p style="font-size:14px;line-height:1.6;">Учасник: <strong>${escapeText(savedSafetyCert.name)}</strong> (група: <strong>${escapeText(savedSafetyCert.group)}</strong>). Результат навчального тесту із загальних правил безпеки та домедичної допомоги.</p>
+      <p style="font-size:14px;line-height:1.6;">Результат навчального тесту із загальних правил безпеки та домедичної допомоги.</p>
       <table style="width:100%;border-collapse:collapse;margin-top:16px;font-size:14px;">
         <tr><td style="padding:8px;border:1px solid #CBD5E1;"><strong>Результат тесту:</strong></td><td style="padding:8px;border:1px solid #CBD5E1;">${escapeText(savedSafetyCert.score)}</td></tr>
         <tr><td style="padding:8px;border:1px solid #CBD5E1;"><strong>Дата самоперевірки:</strong></td><td style="padding:8px;border:1px solid #CBD5E1;">${escapeText(savedSafetyCert.date)}</td></tr>
