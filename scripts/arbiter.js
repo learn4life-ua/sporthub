@@ -2,7 +2,7 @@
 (function(){
 const esc=escapeText;
 function link(url,label){
- try{const u=new URL(url);if(u.protocol!=='https:'||u.username||u.password||!['www.fivb.com','downloads.theifab.com','www.theifab.com','uaf.ua','handbook.fide.com','www.uefa.com','volleyboll.se'].includes(u.hostname))return '';return '<a class="arb-link" target="_blank" rel="noopener noreferrer" href="'+esc(u.href)+'">'+esc(label)+' ↗</a>'}catch{return ''}
+ try{const u=new URL(url);if(u.protocol!=='https:'||u.username||u.password||!['www.fivb.com','downloads.theifab.com','www.theifab.com','uaf.ua','handbook.fide.com','www.uefa.com','volleyboll.se','assets.fiba.basketball','www.fiba.basketball','documents.ittf.sport','worldathletics.org','www.worldathletics.org','www.championsleague.basketball'].includes(u.hostname))return '';return '<a class="arb-link" target="_blank" rel="noopener noreferrer" href="'+esc(u.href)+'">'+esc(label)+' ↗</a>'}catch{return ''}
 }
 function txt(x,y,t,size=20,anchor='middle',color='#fff'){return '<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="'+color+'" font-size="'+size+'" font-weight="700">'+esc(t)+'</text>'}
 function rect(x,y,w,h,fill,stroke='none',sw=2,rx=0){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>'}
@@ -33,7 +33,7 @@ function diagram(v){
 }
 const files='abcdefgh', names={k:'король',q:'ферзь',r:'тура',p:'пішак',n:'кінь',b:'слон'};
 function piece(p){let a={k:'<path d="M20 48h60l-5-8-6-17H31l-6 17zM46 12h8v18h-8zM39 18h22v6H39z"/>',q:'<path d="M25 46h50l8-26-18 14-15-21-15 21-18-14z"/><circle cx="17" cy="18" r="4"/><circle cx="50" cy="10" r="4"/><circle cx="83" cy="18" r="4"/>',r:'<path d="M23 13h14v10h10V13h13v10h10V13h12v22l-12 5 4 8H26l4-8-7-5z"/>',p:'<circle cx="50" cy="21" r="15"/><path d="M39 34h22l11 14H28z"/>',n:'<path d="M27 48h50l-7-25-23-14-8 9-15 12 3 9 18-8 6 8z"/>',b:'<path d="M50 9L67 28 58 41 69 48H31l11-7-9-13z"/>'}[p.toLowerCase()]||'';
- return '<svg class="arb-piece" viewBox="0 0 100 64" aria-hidden="true" fill="'+(p===p.toUpperCase()?'#fff9e9':'#172b36')+'" stroke="'+(p===p.toUpperCase()?'#172b36':'#fff9e9')+'" stroke-width="2.5" stroke-linejoin="round">'+a+'<rect x="20" y="48" width="60" height="8" rx="3"/></svg>';
+ return '<svg class="arb-piece" viewBox="10 0 80 64" aria-hidden="true" fill="'+(p===p.toUpperCase()?'#fff9e9':'#172b36')+'" stroke="'+(p===p.toUpperCase()?'#172b36':'#fff9e9')+'" stroke-width="2.5" stroke-linejoin="round">'+a+'<rect x="20" y="48" width="60" height="8" rx="3"/></svg>';
 }
 function validate(data){if(!Array.isArray(data?.sports)||!data.sports.length)throw Error('Перевірте content/arbiter.json');for(const s of data.sports){if(!s.id||!s.name||!Array.isArray(s.items)||!s.items.length||!link(s.source,'x'))throw Error('Некоректний вид спорту');for(const c of s.items){if(!c.visual||!Array.isArray(c.options)||c.options.length!==3||!Number.isInteger(c.correct)||c.correct<0||c.correct>2)throw Error('Некоректний епізод');if(c.visual.kind==='chess'&&(!Array.isArray(c.visual.pieces)||!Array.isArray(c.visual.moves)||c.visual.pieces.some(p=>!(/^[a-h][1-8]$/.test(p.square)&&/^[kqrpnbKQRPNB]$/.test(p.piece)))))throw Error('Некоректна шахова позиція')}}}
 function freshBoard(c){return{pieces:Object.fromEntries(c.visual.pieces.map(p=>[p.square,p.piece])),selected:null,done:false,status:'Оберіть фігуру, а потім поле призначення.',focus:c.visual.moves[0].from}}
