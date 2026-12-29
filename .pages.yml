@@ -144,6 +144,12 @@ content:
                 label: Назва секції
                 type: string
                 required: true
+              - name: leader
+                label: Керівник секції
+                type: string
+              - name: join
+                label: Як долучитися
+                type: text
               - name: schedule
                 label: Розклад і місце занять
                 type: string
