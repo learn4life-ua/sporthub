@@ -95,7 +95,7 @@ async function startSite(read) {
 }
 
 async function readSiteFile(path) {
-  const version = path === 'content/sport-news.json' ? '?v=20261229-6' : '?v=20261230-1';
+  const version = path === 'content/sport-news.json' ? '?v=20261229-6' : '?v=20261230-2';
   // Добірка оновлюється незалежно від основного коду. Перевіряємо статичний JSON на GitHub, не WordPress.
   const response = await fetch('./' + path + version, path === 'content/sport-news.json' ? { cache: 'no-cache' } : undefined);
   if (!response.ok) throw new Error('Не вдалося відкрити ' + path);
