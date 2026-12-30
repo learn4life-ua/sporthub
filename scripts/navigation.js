@@ -1,4 +1,5 @@
 const navigationGroups = {
+  nmk: { title: 'НМК', overviewLabel: 'Матеріали дисциплін', members: { videos: 'Відеотека' } },
   resources: { title: 'Корисні ресурси', members: { calculators: 'Калькулятори', timer: 'Таймер', tips: 'Корисні поради', tracker: 'Трекер тижня' } },
   practice: { title: 'Самоперевірка', members: { arbiter: 'Спортивний арбітр', quiz: 'Вікторина' } }
 };
@@ -10,7 +11,7 @@ function installGroupNavigation() {
       const nav = document.createElement('nav');
       nav.className = 'group-navigation';
       nav.setAttribute('aria-label', config.title);
-      nav.innerHTML = [[group, 'Усі розділи'], ...Object.entries(config.members)].map(([key, label]) =>
+      nav.innerHTML = [[group, config.overviewLabel || 'Усі розділи'], ...Object.entries(config.members)].map(([key, label]) =>
         '<a href="#' + key + '"' + (key === id ? ' aria-current="page"' : '') + '>' + label + '</a>').join('');
       panel.prepend(nav);
     }
