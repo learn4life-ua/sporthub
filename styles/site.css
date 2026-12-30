@@ -213,7 +213,9 @@ header .group > div:first-child { flex-shrink: 0; }
 /* Спортивний арбітр */
 .arb-kicker{font-size:.72rem;font-weight:900;letter-spacing:.12em;color:#99e65c;margin-bottom:.75rem}
 .arb-hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.arb-hero-tags span{border:1px solid #ffffff35;border-radius:999px;padding:6px 11px;font-weight:700;font-size:.8rem}
-.arb-sports{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+.arb-sports{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:12px}.arb-sport{display:flex;flex-direction:column;align-items:flex-start}.arb-sport small:last-child{margin-top:auto;padding-top:8px;font-weight:700}
+@media(max-width:900px){.arb-sports{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.arb-sports{grid-template-columns:minmax(0,1fr)}}
 .arb-sport{border:1px solid #d5dce4;background:white;border-radius:17px;text-align:left;padding:15px;color:#152731;min-height:88px;cursor:pointer}
 .arb-sport strong{display:block;font-size:1.06rem;font-weight:900;margin-bottom:4px}.arb-sport small{color:#475569;display:block;line-height:1.4}.arb-sport[aria-pressed=true]{background:#142331;color:white;border-color:#f97316;box-shadow:inset 0 -4px #f97316}.arb-sport[aria-pressed=true] small{color:#dbe4ed}
 .arb-progress{background:white;border:1px solid #d5dce4;border-radius:15px;padding:14px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between}
