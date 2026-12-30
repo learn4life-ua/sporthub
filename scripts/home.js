@@ -46,6 +46,7 @@ function renderSections() {
           <span>Детальніше про секцію</span>
           <svg id="chevron-${sec.id}" class="w-4 h-4 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
         </button>
+        ${sec.id === 'chess-checkers' ? '<a href="#intellectual" class="mt-3 w-full py-2.5 px-4 rounded-xl bg-sportOrange text-white font-bold text-xs sm:text-sm flex items-center justify-between" style="text-decoration:none">Зіграти в шахи або шашки <span aria-hidden="true">→</span></a>' : ''}
         <div id="details-${sec.id}" class="hidden mt-3 pt-3 border-t border-slate-100 space-y-2.5 text-xs sm:text-sm">
           ${sec.leader ? `<div><span class="font-extrabold text-sportDark">Керівник:</span><p class="text-slate-600 mt-0.5">${escapeText(sec.leader)}</p></div>` : ''}
           <div><span class="font-extrabold text-sportBlue">Розклад занять:</span><p class="text-slate-600 mt-0.5">${escapeText(sec.schedule)}</p></div>

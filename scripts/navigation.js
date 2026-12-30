@@ -1,7 +1,7 @@
 const navigationGroups = {
   nmk: { title: 'НМК', overviewLabel: 'Матеріали дисциплін', members: { videos: 'Відеотека' } },
   resources: { title: 'Корисні ресурси', members: { calculators: 'Калькулятори', timer: 'Таймер', tips: 'Корисні поради', tracker: 'Трекер тижня' } },
-  practice: { title: 'Самоперевірка', members: { arbiter: 'Спортивний арбітр', quiz: 'Вікторина' } }
+  practice: { title: 'Самоперевірка', members: { arbiter: 'Спортивний арбітр', quiz: 'Вікторина', intellectual: 'Шахи та шашки' } }
 };
 function installGroupNavigation() {
   for (const [group, config] of Object.entries(navigationGroups)) {
@@ -61,6 +61,7 @@ function showCurrentTab() {
   if (tab === 'calculators' && document.getElementById('calc-panel-norms')) {
     switchCalcSubtab(calcTabs.includes(detail) ? detail : 'norms', true);
   }
+  if (tab === 'intellectual') openIntellectualGame();
   window.scrollTo(0, 0);
 }
 

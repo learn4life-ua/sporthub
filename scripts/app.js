@@ -4,6 +4,7 @@ const tabs = {
   videos: { data: [], init: () => {} },
   resources: { data: [], init: () => {} },
   practice: { data: [], init: () => {} },
+  intellectual: { data: [], init: initIntellectualGame },
   home: { data: ['challenges', 'sections', 'sport-news'], init: initHome },
   portfolio: { data: ['portfolio'], init: initPortfolio },
   nmk: {
@@ -96,7 +97,7 @@ async function startSite(read) {
 }
 
 async function readSiteFile(path) {
-  const version = path === 'content/sport-news.json' ? '?v=20261229-6' : '?v=20261230-6';
+  const version = path === 'content/sport-news.json' ? '?v=20261229-6' : '?v=20261231-1';
   // Добірка оновлюється незалежно від основного коду. Перевіряємо статичний JSON на GitHub, не WordPress.
   const response = await fetch('./' + path + version, path === 'content/sport-news.json' ? { cache: 'no-cache' } : undefined);
   if (!response.ok) throw new Error('Не вдалося відкрити ' + path);
@@ -169,4 +170,39 @@ function initPortfolio(data) {
     </article>`;
   }).join('');
   additional.textContent = data.additional;
+}
+
+// Ігри завантажуються тільки після відкриття розділу, без сторонніх сервісів.
+let intellectualResize;
+function syncIntellectualHeight() {
+  const frame = document.getElementById('intellectual-game');
+  if (!frame || !frame.closest('.tab-panel')?.classList.contains('active')) return;
+  try {
+    const body = frame.contentDocument?.body;
+    if (!body) return;
+    const height = Math.ceil(body.getBoundingClientRect().height);
+    if (height > 200 && height < 5000) frame.style.height = height + 6 + 'px';
+  } catch (_) { /* У локальному режимі лишається доступна внутрішня прокрутка. */ }
+}
+function initIntellectualGame() {
+  const frame = document.getElementById('intellectual-game');
+  if (!frame) return;
+  frame.addEventListener('load', () => {
+    intellectualResize?.disconnect();
+    try {
+      const body = frame.contentDocument?.body;
+      if (body && typeof ResizeObserver !== 'undefined') {
+        intellectualResize = new ResizeObserver(syncIntellectualHeight);
+        intellectualResize.observe(body);
+      }
+    } catch (_) {}
+    syncIntellectualHeight();
+  });
+  window.addEventListener('resize', syncIntellectualHeight);
+}
+function openIntellectualGame() {
+  const frame = document.getElementById('intellectual-game');
+  if (!frame) return;
+  if (!frame.hasAttribute('src')) frame.src = frame.dataset.src;
+  requestAnimationFrame(syncIntellectualHeight);
 }
