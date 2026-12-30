@@ -1,3 +1,24 @@
+const navigationGroups = {
+  resources: { title: 'Корисні ресурси', members: { calculators: 'Калькулятори', timer: 'Таймер', tips: 'Корисні поради', tracker: 'Трекер тижня' } },
+  practice: { title: 'Самоперевірка', members: { arbiter: 'Спортивний арбітр', quiz: 'Вікторина' } }
+};
+function installGroupNavigation() {
+  for (const [group, config] of Object.entries(navigationGroups)) {
+    for (const id of [group, ...Object.keys(config.members)]) {
+      const panel = document.getElementById('tab-' + id);
+      if (!panel) continue;
+      const nav = document.createElement('nav');
+      nav.className = 'group-navigation';
+      nav.setAttribute('aria-label', config.title);
+      nav.innerHTML = [[group, 'Усі розділи'], ...Object.entries(config.members)].map(([key, label]) =>
+        '<a href="#' + key + '"' + (key === id ? ' aria-current="page"' : '') + '>' + label + '</a>').join('');
+      panel.prepend(nav);
+    }
+  }
+}
+function primaryTab(tab) {
+  return Object.keys(navigationGroups).find(group => Object.hasOwn(navigationGroups[group].members, tab)) || tab;
+}
 // Прямі посилання працюють і в підпапці GitHub Pages.
 function setAddress(path) {
   if (location.hash !== '#' + path) history.pushState(null, '', '#' + path);
@@ -18,7 +39,7 @@ function showCurrentTab() {
     panel.classList.toggle('active', panel.id === 'tab-' + tab);
   }
   for (const link of document.querySelectorAll('[data-tab]')) {
-    const current = link.dataset.tab === tab;
+    const current = link.dataset.tab === primaryTab(tab);
     for (const name of ['bg-sportOrange', 'text-white', 'shadow-md', 'shadow-sportOrange/30']) {
       link.classList.toggle(name, current);
     }
@@ -27,7 +48,7 @@ function showCurrentTab() {
     }
     if (current) {
       link.setAttribute('aria-current', 'page');
-      link.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+
     } else link.removeAttribute('aria-current');
   }
   if (tab === 'nmk' && nmkDisciplines?.length && document.getElementById('nmk-disciplines-bar')) {
@@ -43,6 +64,7 @@ function showCurrentTab() {
 }
 
 function initNavigation() {
+  installGroupNavigation();
   window.addEventListener('hashchange', showCurrentTab);
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && document.querySelector('#nmk-modal.flex')) closeNMKModal();

@@ -1,6 +1,8 @@
 // Порядок файлів НМК визначає порядок дисциплін у меню.
 const calcTabs = ['norms', 'ruffier', 'hr', 'selfcontrol'];
 const tabs = {
+  resources: { data: [], init: () => {} },
+  practice: { data: [], init: () => {} },
   home: { data: ['challenges', 'sections', 'sport-news'], init: initHome },
   portfolio: { data: ['portfolio'], init: initPortfolio },
   nmk: {
@@ -52,7 +54,8 @@ function showTabError(id, error) {
   message.id = 'tab-' + id;
   message.className = 'tab-panel load-error';
   message.innerHTML = '<h2>Розділ тимчасово недоступний</h2><p></p>';
-  message.querySelector('p').textContent = error.message;
+  message.querySelector('p').textContent = 'Оновіть сторінку або поверніться пізніше. Якщо проблема повторюється, повідомте викладача.';
+  console.error(error);
   document.getElementById('app').append(message);
 }
 
@@ -86,13 +89,13 @@ async function startSite(read) {
     initNavigation();
   } catch (error) {
     const message = document.getElementById('start-message');
-    if (message) message.textContent = error.message;
+    if (message) { message.textContent = 'Не вдалося відкрити СпортХаб. Оновіть сторінку або спробуйте пізніше.'; console.error(error); }
     else console.error(error);
   }
 }
 
 async function readSiteFile(path) {
-  const version = path === 'content/sport-news.json' ? '?v=20261229-6' : '?v=20261229-13';
+  const version = path === 'content/sport-news.json' ? '?v=20261229-6' : '?v=20261230-1';
   // Добірка оновлюється незалежно від основного коду. Перевіряємо статичний JSON на GitHub, не WordPress.
   const response = await fetch('./' + path + version, path === 'content/sport-news.json' ? { cache: 'no-cache' } : undefined);
   if (!response.ok) throw new Error('Не вдалося відкрити ' + path);

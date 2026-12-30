@@ -268,3 +268,34 @@ header .group > div:first-child { flex-shrink: 0; }
 .arb-video-card details{margin-bottom:15px;border-top:1px solid #d8e0e6}
 .arb-video-card details p{font-size:.9rem}
 @media(max-width:760px){.arb-workspace{grid-template-columns:minmax(0,1fr)}.arb-tactical{border-radius:11px}.arb-tactical figcaption{font-size:.74rem;padding:8px 10px}.arb-board{border-width:3px}}
+
+/* Компактна навігація і рівноважні картки навчальних інструментів. */
+.main-navigation{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:.35rem;min-width:0}
+.main-navigation .nav-btn{justify-content:center;padding:.6rem .7rem;min-height:42px;white-space:normal;line-height:1.15;text-align:center}
+.main-navigation .nav-btn svg{flex:none}
+@media(max-width:1023px){.main-navigation{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.35rem}.main-navigation .nav-btn{font-size:.78rem;padding:.5rem .35rem}.main-navigation a:last-child{grid-column:auto}}
+@media(max-width:520px){.main-navigation{grid-template-columns:repeat(4,minmax(0,1fr));gap:.32rem}.main-navigation a:last-child{grid-column:span 2}.main-navigation .nav-btn{font-size:.74rem;min-height:38px}.main-navigation svg{display:none}}
+.group-navigation{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;padding:.65rem;background:#fff;border:1px solid #dce3ed;border-radius:1rem}
+.group-navigation a{display:flex;align-items:center;justify-content:center;min-height:42px;padding:.55rem .85rem;border-radius:.75rem;background:#f1f5f9;color:#152731;font-size:.87rem;font-weight:800;text-decoration:none}
+.group-navigation a[aria-current="page"]{background:#152731;color:#fff;box-shadow:inset 0 -3px #ff5722}
+.group-navigation a:hover{outline:1px solid #ff5722}
+.hub-intro{background:linear-gradient(125deg,#0f172a,#24384a);color:#fff;padding:clamp(1.25rem,4vw,2.5rem);border-radius:1.5rem;box-shadow:0 7px 22px #15273115}
+.hub-intro h1{font-size:clamp(1.65rem,3.5vw,2.4rem);line-height:1.16;font-weight:900;margin:.45rem 0 .65rem}
+.hub-intro p:last-child{max-width:56rem;color:#e2e8f0;line-height:1.6}.hub-eyebrow{font-size:.76rem;color:#a3e635;font-weight:850;letter-spacing:.055em;text-transform:uppercase}
+.hub-card-grid,.hub-home-grid{display:grid;gap:1rem;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.hub-home-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hub-card{min-width:0;display:flex;flex-direction:column;gap:.75rem;padding:clamp(1.15rem,2.4vw,1.65rem);border:1px solid #dce3ed;border-radius:1.25rem;background:#fff;box-shadow:0 5px 16px #15273109}
+.hub-card-icon{background:#e8f4ee;border:1px solid #cae8d6;color:#166534;border-radius:.9rem;display:grid;place-items:center;width:3rem;height:3rem}
+.hub-card:nth-child(even) .hub-card-icon{background:#e8f5fc;color:#075985;border-color:#cce6f5}.hub-card:nth-child(3) .hub-card-icon{background:#fff1e9;color:#9a3412;border-color:#fbd9c5}
+.hub-card-icon svg{width:1.65rem;height:1.65rem}
+.hub-card h2{font-size:clamp(1.05rem,2.2vw,1.35rem);font-weight:900;line-height:1.3;margin:0}.hub-card p{color:#475569;line-height:1.55;flex:1;margin:0}
+.hub-card-link{display:flex;justify-content:space-between;align-items:center;gap:.6rem;min-height:44px;padding:.7rem .9rem;background:#152731;color:#fff;font-weight:800;border-radius:.75rem;text-decoration:none;margin-top:.25rem}
+.hub-card-link:hover{background:#334155}.hub-card-link span{flex:none;color:#a3e635}
+@media(max-width:800px){.hub-home-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hub-home-grid article:last-child{grid-column:1/-1}}
+@media(max-width:520px){.hub-card-grid,.hub-home-grid{grid-template-columns:minmax(0,1fr)}.hub-home-grid article:last-child{grid-column:auto}.group-navigation{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem}.group-navigation a{font-size:.78rem;text-align:center;padding:.45rem}.group-navigation a:first-child{grid-column:1/-1}}
+/* Баланс каталогу: 3 секції і 6 новин у повних рядах на широких екранах. */
+@media(min-width:768px) and (max-width:1023px){#sections-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:767px){#tips-grid{grid-template-columns:minmax(0,1fr)}}
+
+#sections-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+@media(min-width:521px) and (max-width:1023px){.main-navigation a:last-child{grid-column:span 2}}
