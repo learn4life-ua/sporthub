@@ -1,0 +1,37 @@
+<div id="calc-panel-energy" class="calc-subpanel hidden space-y-5">
+  <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+    <div>
+      <span class="text-xs font-extrabold text-sportDark bg-sportBlue/15 rounded-lg px-2.5 py-1 inline-block">Харчова грамотність</span>
+      <h3 class="font-heading font-black text-xl sm:text-2xl text-sportDark mt-2">Енергетична цінність продуктів і страв</h3>
+      <p class="text-sm text-slate-600 mt-2">Навчись читати етикетку та розраховувати енергетичну цінність за кількістю інгредієнтів. Це навчальна задача, а не щоденник харчування або рекомендація щодо ваги.</p>
+    </div>
+    <p class="bg-slate-50 rounded-xl p-4 text-sm text-slate-700"><strong>Формула:</strong> енергетична цінність = ккал на 100 г (або мл) × кількість (г або мл) ÷ 100. Використовуй однакову одиницю вимірювання на етикетці й у полі кількості.</p>
+    <form id="energy-form" class="space-y-4" novalidate>
+      <div id="energy-rows" class="space-y-3"></div>
+      <div class="flex flex-wrap gap-2">
+        <button id="energy-add" type="button" class="px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sportDark font-bold">+ Інгредієнт</button>
+        <button id="energy-example" type="button" class="px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sportDark font-bold">Навчальний приклад</button>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button type="submit" class="px-5 py-3 rounded-xl bg-sportOrange text-white font-extrabold" style="background-color:#b93709">Розрахувати</button>
+        <button id="energy-clear" type="button" class="px-4 py-3 rounded-xl border border-slate-200 bg-white text-sportDark font-bold">Очистити</button>
+      </div>
+      <p id="energy-error" role="alert" class="text-sm font-bold" style="color:#a12616"></p>
+    </form>
+  </div>
+  <div id="energy-result" hidden class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-3" aria-live="polite">
+    <h3 class="font-heading font-black text-lg text-sportDark">Результат розрахунку</h3>
+    <div id="energy-breakdown" class="space-y-2 text-sm text-slate-700"></div>
+    <div class="bg-slate-50 rounded-xl p-4">
+      <p class="text-sm font-bold text-slate-600">Енергетична цінність усіх інгредієнтів</p>
+      <p class="font-heading font-black text-2xl text-sportDark" id="energy-total"></p>
+    </div>
+    <p class="text-sm text-slate-600">Результат залежить від даних етикетки й рецептури. Це не оцінка якості чи корисності їжі.</p>
+  </div>
+  <div class="bg-white rounded-2xl p-5 border border-slate-200 text-sm text-slate-700 space-y-2">
+    <h3 class="font-heading font-extrabold text-sportDark">Важливо</h3>
+    <p>Енергія є лише одним із показників продукту. Важливі також його склад, різноманітність раціону й індивідуальні потреби. Калькулятор не визначає персональні норми, не створює цілей щодо ваги та не пропонує обмежень харчування.</p>
+    <p>Введені дані не зберігаються й не передаються на сервер.</p>
+    <p><a href="https://dpss.gov.ua/news/fahivci-golovnogo-upravlinnya-derzhprodspozhivsluzhbi-v-ternopilskij-oblasti-proveli-rozyasnyuvalnu-robotu-shchodo-neobhidnosti-markuvannya-produktiv-harchuvannya" target="_blank" rel="noopener noreferrer" style="text-decoration:underline" class="font-bold text-sportDark">Держпродспоживслужба: про маркування харчових продуктів ↗</a></p>
+  </div>
+</div>
